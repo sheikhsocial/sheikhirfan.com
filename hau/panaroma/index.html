@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080a0d">
+<link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+<title>Chinese Painting 中国绘画 · Understanding China Chapter 7</title>
+<style>
+:root{
+  --paper:#f3eee2;--ink:#0a0d11;--hall:#030406;--seal:#b5402b;--gold:#d0ad5a;
+  --malachite:#3d806b;--azurite:#376f9b;--mute:#9ba6b5;--line:rgba(243,238,226,.16);
+  --ease:cubic-bezier(.62,.04,.22,1);
+  --sans:"Inter","Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,Arial,sans-serif;
+  --kai:"KaiTi","STKaiti","Kaiti SC","Songti SC","SimSun","Noto Serif CJK SC",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--hall);font-family:var(--sans);color:var(--paper)}
+button{font:inherit}
+#bg{position:fixed;inset:0;z-index:0}
+#rays{position:fixed;inset:-25%;z-index:1;pointer-events:none;opacity:.12;filter:blur(30px);
+  background:conic-gradient(from 20deg at 50% 50%,transparent 0 10deg,rgba(208,173,90,.55) 13deg,transparent 17deg 42deg,rgba(181,64,43,.4) 46deg,transparent 51deg 96deg,rgba(55,111,155,.45) 101deg,transparent 107deg 180deg,rgba(208,173,90,.4) 185deg,transparent 191deg 270deg,rgba(61,128,107,.45) 276deg,transparent 282deg);
+  animation:spin 100s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#vignette{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 76% 70% at 50% 46%,transparent 42%,rgba(0,0,0,.5) 76%,rgba(0,0,0,.94) 100%)}
+#hall{position:fixed;inset:0;z-index:3;perspective:1600px;perspective-origin:50% 48%}
+#tilt{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-style:preserve-3d;
+  transform:translate(-50%,-50%) scale(var(--scale,1)) rotateY(0deg) rotateX(0deg);transition:transform .45s ease-out}
+.slide{position:absolute;inset:0;overflow:hidden;border-radius:14px;background:#0a0d11;border:1px solid rgba(243,238,226,.12);
+  box-shadow:0 45px 140px rgba(0,0,0,.82),0 0 0 1px rgba(0,0,0,.65);transform-style:preserve-3d;
+  opacity:0;visibility:hidden;will-change:transform,opacity;
+  transition:transform 1.08s var(--ease),opacity .82s var(--ease),visibility 0s 1.08s}
+.slide.active{opacity:1;visibility:visible;transform:translateZ(0) rotateX(0) rotateY(0) scale(1);
+  transition:transform 1.08s var(--ease),opacity .82s var(--ease),visibility 0s}
+.slide.deep{transform:translateZ(-3600px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(.86);opacity:0}
+.slide.past{transform:translateZ(1260px) rotateX(calc(var(--rx,0deg)*-.6)) rotateY(calc(var(--ry,0deg)*-.6)) scale(2.65);opacity:0}
+.media{position:absolute;inset:0;overflow:hidden;background:#0b0e12}
+.media .fallback,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.media[data-fit="contain"] .fallback,.media[data-fit="contain"] video{object-fit:contain}
+.media .fallback{opacity:1;transition:opacity .8s ease,transform 12s ease}
+.media video{opacity:0;transition:opacity .8s ease;pointer-events:none}
+.media.has-video .fallback{opacity:0}
+.media.has-video video{opacity:1}
+.slide.active .media.still .fallback{animation:stillDrift 14s ease-in-out both}
+@keyframes stillDrift{from{transform:scale(1.015)}to{transform:scale(1.075)}}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(4,6,8,.94) 0%,rgba(4,6,8,.78) 36%,rgba(4,6,8,.18) 72%,rgba(4,6,8,.42) 100%)}
+.shade.top{background:linear-gradient(180deg,rgba(4,6,8,.9) 0%,rgba(4,6,8,.38) 28%,rgba(4,6,8,.12) 62%,rgba(4,6,8,.88) 100%)}
+.shade.center{background:radial-gradient(ellipse at 50% 48%,rgba(4,6,8,.18) 0%,rgba(4,6,8,.58) 62%,rgba(4,6,8,.94) 100%)}
+.content{position:absolute;inset:0;padding:48px 64px 62px;z-index:2}
+.kicker{font-size:12px;font-weight:750;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.kicker .zh{font-family:var(--kai);font-size:14px;letter-spacing:.22em;color:#e3c77e;margin-left:12px;text-transform:none}
+h1,h2{font-weight:780;letter-spacing:-.025em;line-height:1.02;color:var(--paper)}
+h1{font-size:82px}
+h2{font-size:50px;margin-top:10px}
+h2 .zh,.hzh{display:block;font-family:var(--kai);font-weight:550;font-size:.48em;letter-spacing:.16em;color:var(--gold);margin-top:.36em}
+.lede{font-size:21px;line-height:1.48;color:#dbe1ea}
+.small{font-size:15px;line-height:1.5;color:#b8c2d0}
+.tiny{font-size:12.5px;line-height:1.45;color:var(--mute)}
+.card{background:rgba(10,13,17,.68);border:1px solid var(--line);border-radius:12px;padding:16px 18px;backdrop-filter:blur(8px)}
+.card h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#e17a5c;margin-bottom:7px}
+.card h3 .zh{font-family:var(--kai);font-size:15px;letter-spacing:.14em;color:var(--gold);margin-left:8px;text-transform:none}
+.card p{font-size:16.5px;line-height:1.43;color:#e0e5ed}
+.card p .zh{font-family:var(--kai);color:#c8d1dd}
+.cols{display:grid;gap:18px}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}
+.source{position:absolute;left:66px;right:66px;bottom:21px;z-index:4;font-size:11px;letter-spacing:.035em;color:#9aa5b4}
+.source b{color:#d6bd7c;font-weight:650}
+.slide-index{position:absolute;right:64px;top:44px;z-index:4;font-size:12px;letter-spacing:.2em;color:rgba(243,238,226,.48);font-variant-numeric:tabular-nums}
+.rule{height:1px;background:linear-gradient(90deg,rgba(208,173,90,.7),rgba(243,238,226,.06));margin:18px 0}
+.quote{font-family:var(--kai);font-size:28px;line-height:1.42;color:#f0d994}
+.quote small{display:block;font-family:var(--sans);font-size:13px;line-height:1.5;color:#aab5c4;margin-top:9px;letter-spacing:.01em}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid rgba(243,238,226,.18);border-radius:999px;background:rgba(4,6,8,.5);font-size:12px;color:#d7dee8}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+[data-a]{opacity:0;transform:translateY(24px);transition:opacity .72s var(--ease),transform .72s var(--ease);transition-delay:calc(var(--d,0)*1ms + 320ms)}
+[data-a="left"]{transform:translateX(-34px)}
+[data-a="right"]{transform:translateX(34px)}
+[data-a="zoom"]{transform:scale(.94)}
+.active [data-a]{opacity:1;transform:none}
+.cover-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,5,7,.97) 0%,rgba(3,5,7,.88) 34%,rgba(3,5,7,.34) 70%,rgba(3,5,7,.68) 100%),linear-gradient(180deg,rgba(3,5,7,.72),transparent 30%,transparent 70%,rgba(3,5,7,.8))}
+.cover-copy{position:absolute;left:76px;top:50%;transform:translateY(-50%);z-index:2;width:690px}
+.cover-copy h1 span{display:block}
+.cover-copy h1 .zh{display:block;font-family:var(--kai);font-size:.48em;font-weight:550;letter-spacing:.22em;color:var(--gold);margin-top:.22em}
+.cover-copy .subtitle{margin-top:24px;font-size:20px;color:#d6dde7;letter-spacing:.02em}
+.cover-copy .presenter{margin-top:30px;padding-top:18px;border-top:1px solid rgba(243,238,226,.2);font-size:15px;line-height:1.7;color:#aeb9c8;width:560px}
+.cover-copy .presenter b{color:#fff;letter-spacing:.06em}
+.seal{position:absolute;right:82px;top:70px;z-index:3;width:92px;height:92px;border-radius:8px;background:var(--seal);color:#f8e7bd;
+  display:grid;place-items:center;font-family:var(--kai);font-size:34px;line-height:1.05;text-align:center;outline:2px solid #f8e7bd;outline-offset:-8px;opacity:0;transform:rotate(7deg)}
+.active .seal{animation:stamp .6s 1s both}
+@keyframes stamp{from{opacity:0;transform:scale(2.2) rotate(-9deg)}to{opacity:.94;transform:scale(1) rotate(7deg)}}
+.vertical-mark{position:absolute;right:72px;bottom:72px;z-index:2;writing-mode:vertical-rl;font-family:var(--kai);font-size:20px;letter-spacing:.28em;color:rgba(243,238,226,.56)}
+.danqing{position:absolute;right:70px;top:132px;z-index:2;display:flex;gap:16px;font-family:var(--kai);font-size:150px;line-height:1;font-weight:700}
+.danqing span:first-child{color:rgba(181,64,43,.9);text-shadow:0 0 50px rgba(181,64,43,.18)}
+.danqing span:last-child{color:rgba(65,132,151,.88);text-shadow:0 0 50px rgba(65,132,151,.2)}
+.definition{position:absolute;left:64px;bottom:82px;z-index:3;width:700px;padding:20px 24px;border-left:3px solid var(--gold);background:rgba(4,6,8,.66);backdrop-filter:blur(8px)}
+.definition p{font-size:20px;line-height:1.45;color:#eef1f6}
+.definition small{display:block;margin-top:8px;font-size:12px;color:#aab5c4}
+.material-grid{position:absolute;left:64px;right:64px;bottom:78px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;z-index:2}
+.swatches{display:flex;gap:8px;margin-top:12px}.swatches i{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
+.scroll-layout{position:absolute;inset:0;display:grid;grid-template-columns:38% 62%;z-index:2}
+.scroll-copy{padding:50px 34px 64px 64px;background:linear-gradient(90deg,rgba(5,7,9,.98),rgba(5,7,9,.9) 76%,rgba(5,7,9,.25))}
+.scroll-copy h2{font-size:46px}.scroll-copy .card{margin-top:13px;padding:13px 15px}.scroll-copy .card p{font-size:15.5px}
+.scroll-media{position:relative;overflow:hidden}
+.scroll-media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,7,9,.55),transparent 24%),linear-gradient(0deg,rgba(5,7,9,.72),transparent 35%);pointer-events:none}
+.art-caption{position:absolute;left:28px;right:28px;bottom:28px;z-index:3;font-size:14px;color:#f2f4f8;text-shadow:0 2px 12px #000}
+.art-caption .zh{display:block;font-family:var(--kai);font-size:18px;color:#e8cc83;margin-top:5px}
+.feature-copy{position:absolute;left:64px;top:52px;z-index:3;width:600px}
+.feature-copy h2{font-size:48px}.feature-copy .card{margin-top:15px}.feature-copy .card p{font-size:16px}
+.perspective{position:absolute;right:62px;top:174px;z-index:3;width:360px;height:300px;border:1px solid rgba(243,238,226,.18);border-radius:14px;background:rgba(4,6,8,.58);backdrop-filter:blur(7px);padding:20px}
+.perspective svg{width:100%;height:170px}.perspective .path{fill:none;stroke:#d7bd78;stroke-width:2;stroke-linecap:round;stroke-dasharray:620;stroke-dashoffset:620}
+.active .perspective .path{animation:draw 2.2s .55s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.perspective .labels{display:flex;justify-content:space-between;font-size:12px;color:#b9c4d2;margin-top:8px}
+.imagination-layout{position:absolute;inset:0;display:grid;grid-template-columns:56% 44%;z-index:2}
+.imagination-copy{padding:50px 30px 64px 64px;background:linear-gradient(90deg,rgba(5,7,9,.97),rgba(5,7,9,.84) 78%,rgba(5,7,9,.2))}
+.imagination-copy h2{font-size:46px}.imagination-copy .quote{font-size:27px;margin-top:20px}.imagination-copy .card{margin-top:14px}.imagination-copy .card p{font-size:15.5px}
+.imagination-media{position:relative;overflow:hidden}.imagination-media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,7,9,.5),transparent 30%),linear-gradient(180deg,rgba(5,7,9,.72),transparent 24%,transparent 70%,rgba(5,7,9,.8));pointer-events:none}
+.themes{position:absolute;left:64px;right:64px;top:178px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;z-index:2}
+.theme{position:relative;height:342px;border-radius:13px;overflow:hidden;border:1px solid rgba(243,238,226,.17);background:#0a0d11}
+.theme .media{inset:0}.theme:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,8,.08),rgba(4,6,8,.9))}
+.theme-copy{position:absolute;left:22px;right:22px;bottom:22px;z-index:2}.theme-copy h3{font-family:var(--kai);font-size:36px;color:#f1d894;letter-spacing:.1em}.theme-copy p{margin-top:8px;font-size:15px;line-height:1.45;color:#e2e7ee}
+.theme-foot{position:absolute;left:64px;right:64px;bottom:72px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.theme-foot .statement{font-size:17px;line-height:1.45;color:#e0e6ee;max-width:720px}.theme-foot .types{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.masterworks{position:absolute;left:64px;right:64px;top:174px;display:grid;grid-template-columns:1.35fr 1fr;gap:18px;z-index:2}
+.masterwork{position:relative;height:350px;overflow:hidden;border-radius:13px;border:1px solid rgba(243,238,226,.17);background:#0a0d11}
+.masterwork:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(4,6,8,.9));pointer-events:none}
+.masterwork .art-caption{bottom:20px;left:20px;right:20px}.masterwork .art-caption .en{font-size:15px;font-weight:650}.masterwork .art-caption .zh{font-size:18px}
+.compare{position:absolute;left:64px;right:64px;bottom:70px;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:26px}.compare p{font-size:16px;line-height:1.45;color:#dce3ec}.compare b{color:#f0d68f}
+.figure-copy{position:absolute;left:64px;top:52px;z-index:3;width:420px}.figure-copy h2{font-size:48px}.figure-copy .card{margin-top:15px}.figure-copy .card p{font-size:15.5px}
+.figure-note{position:absolute;right:58px;bottom:76px;z-index:3;width:390px;padding:15px 18px;border-left:2px solid var(--gold);background:rgba(4,6,8,.7);backdrop-filter:blur(8px)}
+.figure-note p{font-size:15px;line-height:1.45;color:#e1e6ee}
+.noble-grid{position:absolute;left:64px;right:64px;top:166px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;z-index:2}
+.noble{position:relative;height:354px;border-radius:12px;overflow:hidden;border:1px solid rgba(243,238,226,.18);background:#11151a}
+.noble:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(4,6,8,.92));pointer-events:none}
+.noble-label{position:absolute;left:16px;right:16px;bottom:16px;z-index:2}.noble-label h3{font-family:var(--kai);font-size:31px;color:#f2d68d;letter-spacing:.12em}.noble-label p{margin-top:5px;font-size:13px;color:#e0e6ee}
+.noble-foot{position:absolute;left:64px;right:64px;bottom:66px;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.noble-foot .culture{font-family:var(--kai);font-size:23px;line-height:1.4;color:#f0d994;max-width:590px}.noble-foot .ethics{font-size:13.5px;line-height:1.45;color:#cbd4df;max-width:480px;text-align:right}
+.closing{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px}
+.closing h2{font-size:54px}.closing .summary{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:28px}.closing .summary span{padding:9px 15px;border:1px solid rgba(243,238,226,.2);border-radius:999px;background:rgba(4,6,8,.45);font-size:15px;color:#e5eaf1}
+.closing .thanks{margin-top:34px;font-size:20px;letter-spacing:.08em;color:#f3d58b}.closing .thanks .zh{font-family:var(--kai);font-size:25px;margin-left:10px}
+#progress{position:fixed;left:0;top:0;right:0;height:4px;z-index:12;background:rgba(255,255,255,.05)}
+#progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--seal),var(--gold));transition:width .65s var(--ease)}
+#counter{position:fixed;right:24px;bottom:17px;z-index:12;font-size:12px;letter-spacing:.14em;color:#9da8b7;font-variant-numeric:tabular-nums}
+#hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:13;padding:8px 16px;border-radius:999px;border:1px solid rgba(243,238,226,.16);background:rgba(0,0,0,.76);color:#e6ebf3;font-size:12.5px;opacity:0;transition:opacity .35s;pointer-events:none;white-space:nowrap}
+#hint.on{opacity:1}
+#notes{position:fixed;right:14px;bottom:14px;z-index:14;width:min(500px,42vw);max-height:52vh;overflow:auto;padding:15px 17px;border:1px solid rgba(243,238,226,.18);border-radius:12px;background:rgba(5,7,10,.96);box-shadow:0 18px 60px rgba(0,0,0,.6);font-size:14px;line-height:1.58;color:#e5ebf4;display:none}
+#notes.on{display:block}#notes b{display:block;margin-bottom:7px;font-size:10.5px;letter-spacing:.15em;color:var(--gold)}#notes .time{color:#ed8b6d;font-weight:750}
+#blackout{position:fixed;inset:0;z-index:30;background:#000;display:none}#blackout.on{display:block}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important;transition-delay:0ms!important}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="rays"></div>
+<div id="vignette"></div>
+<div id="hall"><div id="tilt">
+
+<section class="slide" id="s1" data-mood="seal">
+  <div class="media"><img class="fallback" src="media/s11.jpg" alt="Nymph of the Luo River"><video muted loop playsinline preload="none" data-video data-src="media/s11.web.mp4"></video></div>
+  <div class="cover-shade"></div>
+  <div class="seal">画<br>境</div>
+  <div class="cover-copy">
+    <div class="kicker" data-a>Understanding China · Chapter 7<span class="zh">第七章 · 书画</span></div>
+    <h1 data-a style="--d:120"><span>Chinese</span><span>Painting</span><span class="zh">中国绘画</span></h1>
+    <div class="subtitle" data-a style="--d:300">Calligraphy &amp; Painting · Part 2: Painting</div>
+    <div class="presenter" data-a style="--d:460"><b>MD IRFAN HOSSAIN · 艾比盖</b><br>Huai'an University 淮安大学 · Master of International Business</div>
+  </div>
+  <div class="vertical-mark">笔墨之间 · 看见中国</div>
+  <div class="source"><b>Textbook:</b> Understanding China, Chapter 7, pp.149–156 · 教材第七章</div>
+  <div class="slide-index">01 / 11</div>
+</section>
+
+<section class="slide" id="s2" data-mood="ink">
+  <div class="media"><img class="fallback" src="media/s05.webp" alt="Ink landscape"><video muted loop playsinline preload="none" data-video data-src="media/v-ink.mp4"></video></div>
+  <div class="shade"></div>
+  <div class="content">
+    <div class="kicker" data-a>01 · Basic knowledge<span class="zh">基本认识</span></div>
+    <h2 data-a style="--d:90">A window, not a photograph<span class="zh">一扇窗，而非照片</span></h2>
+    <div class="lede" data-a style="--d:260;max-width:650px;margin-top:22px">Painting once had another name: <b>danqing 丹青</b>. <i>Dan</i> is vermilion — Chinese red. <i>Qing</i> is the blue-green often seen in landscape painting.</div>
+    <div class="danqing" data-a="zoom" style="--d:430"><span>丹</span><span>青</span></div>
+  </div>
+  <div class="definition" data-a="left" style="--d:620">
+    <p>“Paintings are not true pictures of what you see with your eyes, but graphic expressions of people's feelings, wisdom and morality.”</p>
+    <small>Textbook, p.149 · A window into Chinese culture, Chinese people and Chinese ideology.</small>
+  </div>
+  <div class="source"><b>Textbook:</b> Chapter 7, pp.149–150 · 教材第七章</div>
+  <div class="slide-index">02 / 11</div>
+</section>
+
+<section class="slide" id="s3" data-mood="malachite">
+  <div class="media"><img class="fallback" src="media/s05.webp" alt="Ink landscape"><video muted loop playsinline preload="none" data-video data-src="media/v-ink-orbit.mp4"></video></div>
+  <div class="shade top"></div>
+  <div class="content">
+    <div class="kicker" data-a>Origin &amp; materials<span class="zh">源起与材料</span></div>
+    <h2 data-a style="--d:90">One brush, one origin<span class="zh">书画同源</span></h2>
+    <div class="lede" data-a style="--d:240;max-width:820px;margin-top:18px">Early Chinese characters looked like pictures. Painting and calligraphy share the same <b>brush</b>, the same <b>ink</b>, and the same line.</div>
+  </div>
+  <div class="material-grid">
+    <div class="card" data-a style="--d:360"><h3>Brush &amp; ink<span class="zh">笔墨</span></h3><p>The painter, like the calligrapher, works with a brush and ink.</p></div>
+    <div class="card" data-a style="--d:500"><h3>Colour<span class="zh">设色</span></h3><p>Red, yellow, cyan, green and white — from mineral ores and plants.</p><div class="swatches"><i style="background:#b5402b"></i><i style="background:#d1b64f"></i><i style="background:#3c7f92"></i><i style="background:#3d806b"></i><i style="background:#eee8dc"></i></div></div>
+    <div class="card" data-a style="--d:640"><h3>Paper &amp; silk<span class="zh">纸与绢</span></h3><p><b>Xuan paper</b> is white, fine, soft and absorbent. Silk is the other main ground.</p></div>
+  </div>
+  <div class="source"><b>Textbook:</b> Chapter 7, p.150 · 教材第七章</div>
+  <div class="slide-index">03 / 11</div>
+</section>
+
+<section class="slide" id="s4" data-mood="gold">
+  <div class="scroll-layout">
+    <div class="scroll-copy">
+      <div class="kicker" data-a>Form of painting<span class="zh">形制</span></div>
+      <h2 data-a style="--d:90">Not framed — unfolded<span class="zh">卷轴 · 手卷</span></h2>
+      <div class="card" data-a="left" style="--d:260"><h3>Hanging scroll<span class="zh">立轴</span></h3><p>Opens from top to bottom and hangs on a wall.</p></div>
+      <div class="card" data-a="left" style="--d:390"><h3>Handscroll<span class="zh">手卷</span></h3><p>Held in the hands and opened from right to left. The viewer decides the pace.</p></div>
+      <div class="card" data-a="left" style="--d:520"><h3>Album &amp; styles<span class="zh">册页 · 工笔 · 写意</span></h3><p>Albums are read page by page. <b>Gongbi</b> is meticulous and bright; <b>xieyi</b> uses simple black lines.</p></div>
+    </div>
+    <div class="scroll-media">
+      <div class="media"><img class="fallback" src="media/s03.webp" alt="Along the River During the Qingming Festival"><video muted loop playsinline preload="none" data-video data-src="media/v-handscroll.mp4"></video></div>
+      <div class="art-caption">Along the River During the Qingming Festival · Zhang Zeduan, Northern Song<span class="zh">清明上河图 · 张择端</span></div>
+    </div>
+  </div>
+  <div class="source"><b>Textbook:</b> Chapter 7, pp.150–151 · 教材第七章</div>
+  <div class="slide-index">04 / 11</div>
+</section>
+
+<section class="slide" id="s5" data-mood="azurite">
+  <div class="media"><img class="fallback" src="media/s05.webp" alt="Ink landscape"><video muted loop playsinline preload="none" data-video data-src="media/v-ink-drift.mp4"></video></div>
+  <div class="shade"></div>
+  <div class="feature-copy">
+    <div class="kicker" data-a>Two artistic signatures<span class="zh">两大艺术特征</span></div>
+    <h2 data-a style="--d:90">The line, and the moving eye<span class="zh">线条 · 散点透视</span></h2>
+    <div class="card" data-a="left" style="--d:270"><h3>Beauty of the line<span class="zh">线条之美</span></h3><p>Wu Daozi's fluttering belt makes us feel the wind. Combined lines have rhythm, like the flying fairies in the Dunhuang murals.</p></div>
+    <div class="card" data-a="left" style="--d:430"><h3>Scattered perspective<span class="zh">散点透视</span></h3><p>Western painting generally fixes one viewpoint. Chinese painters move: a thousand miles like a train journey, high mountains like an elevator, five banquet scenes on one plane.</p></div>
+  </div>
+  <div class="perspective" data-a="right" style="--d:560">
+    <svg viewBox="0 0 320 170" aria-hidden="true"><path class="path" d="M18 143 C70 110,92 124,128 86 S204 40,302 22"/><path class="path" d="M18 143 C76 151,116 118,154 126 S238 146,302 118"/><circle cx="18" cy="143" r="5" fill="#b5402b"/><circle cx="154" cy="126" r="5" fill="#376f9b"/><circle cx="302" cy="22" r="5" fill="#d0ad5a"/></svg>
+    <div class="labels"><span>fixed eye</span><span>moving viewpoints</span></div>
+  </div>
+  <div class="source"><b>Textbook:</b> Chapter 7, pp.151–152 · 教材第七章</div>
+  <div class="slide-index">05 / 11</div>
+</section>
+
+<section class="slide" id="s6" data-mood="ink">
+  <div class="imagination-layout">
+    <div class="imagination-copy">
+      <div class="kicker" data-a>World of imagination<span class="zh">想象的世界</span></div>
+      <h2 data-a style="--d:90">Paint the fragrance, not the flower<span class="zh">画香不画花</span></h2>
+      <div class="quote" data-a style="--d:250">“A spring walk even makes horseshoes fragrant.”<br><span style="font-size:.72em;color:#d8c183">踏花归去马蹄香</span><small>A student painted running horses and butterflies around their hooves — no flowers, yet the fragrance is felt.</small></div>
+      <div class="card" data-a="up" style="--d:430"><h3>Qi Baishi<span class="zh">齐白石</span></h3><p>“Frog croaks ten miles out of the mountain spring”: six tadpoles, no frog — yet we hear it.</p></div>
+      <div class="card" data-a="up" style="--d:570"><h3>Blank space<span class="zh">空白</span></h3><p>A moon is enough for night. Blank paper between rocks becomes cloud and mist. The picture is limited; imagination is not.</p></div>
+    </div>
+    <div class="imagination-media">
+      <div class="media"><img class="fallback" src="media/s06.jpg" alt="Emperor Huizong Listening to the Qin"><video muted loop playsinline preload="none" data-video data-src="media/s06.web.mp4"></video></div>
+      <div class="art-caption">Listening to the Qin · Emperor Huizong, Northern Song<span class="zh">听琴图 · 赵佶</span></div>
+    </div>
+  </div>
+  <div class="source"><b>Textbook:</b> Chapter 7, pp.152–153 · 教材第七章</div>
+  <div class="slide-index">06 / 11</div>
+</section>
+
+<section class="slide" id="s7" data-mood="malachite">
+  <div class="content">
+    <div class="kicker" data-a>Three major themes<span class="zh">三大题材</span></div>
+    <h2 data-a style="--d:90">Landscape, flower-and-bird, figure<span class="zh">山水 · 花鸟 · 人物</span></h2>
+  </div>
+  <div class="themes">
+    <div class="theme" data-a="zoom" style="--d:260"><div class="media still"><img class="fallback" src="media/s06a.jpg" alt="Blue-green landscape"></div><div class="theme-copy"><h3>山水</h3><p><b>Landscape</b><br>Highest status. Mountains and water carry moral meaning.</p></div></div>
+    <div class="theme" data-a="zoom" style="--d:410"><div class="media still"><img class="fallback" src="media/s08a.jpg" alt="Plum blossom"></div><div class="theme-copy"><h3>花鸟</h3><p><b>Flower &amp; bird</b><br>Plants and animals carry virtues and wishes.</p></div></div>
+    <div class="theme" data-a="zoom" style="--d:560"><div class="media still"><img class="fallback" src="media/s07.jpg" alt="Emperor Taizong Receiving the Tibetan Envoy"></div><div class="theme-copy"><h3>人物</h3><p><b>Figure</b><br>Posture and character matter more than proportion.</p></div></div>
+  </div>
+  <div class="theme-foot" data-a style="--d:720"><div class="statement">“The benevolent love mountains; the wise love water.” People in landscapes are painted small — nature is great, and people belong to it.</div><div class="types"><span class="pill"><i></i>Ink-and-wash 水墨</span><span class="pill"><i></i>Blue-and-green 青绿</span></div></div>
+  <div class="source"><b>Textbook:</b> Chapter 7, p.153 · 教材第七章</div>
+  <div class="slide-index">07 / 11</div>
+</section>
+
+<section class="slide" id="s8" data-mood="azurite">
+  <div class="content">
+    <div class="kicker" data-a>Landscape masterworks<span class="zh">山水名作</span></div>
+    <h2 data-a style="--d:90">Two poles of landscape<span class="zh">千里江山 · 富春山居</span></h2>
+  </div>
+  <div class="masterworks">
+    <div class="masterwork" data-a="left" style="--d:260"><div class="media"><img class="fallback" src="media/s06a.jpg" alt="A Thousand Li of Rivers and Mountains"><video muted loop playsinline preload="none" data-video data-src="media/v-bluegreen.mp4"></video></div><div class="art-caption"><span class="en">A Thousand Li of Rivers and Mountains</span><span class="zh">千里江山图 · 王希孟 · 北宋</span></div></div>
+    <div class="masterwork" data-a="right" style="--d:410"><div class="media still"><img class="fallback" src="media/s06b.jpg" alt="Fuchun Mountain Residence"></div><div class="art-caption"><span class="en">Fuchun Mountain Residence</span><span class="zh">富春山居图 · 黄公望 · 元代</span></div></div>
+  </div>
+  <div class="compare" data-a style="--d:650"><p><b>Wang Ximeng:</b> ink first, then blue-green colour; a dark blue sky fading downward, green-grey water, delicate mountains, rivers, houses, bridges and figures — the painter's love and good wishes for his country.</p><p><b>Huang Gongwang:</b> early autumn around Fuchun Mountain; rivers, trees, villages, bridges and fishing boats drawn simply, with very light ink — a feeling of peace.</p></div>
+  <div class="source"><b>Textbook:</b> Chapter 7, pp.153–154 · 教材第七章</div>
+  <div class="slide-index">08 / 11</div>
+</section>
+
+<section class="slide" id="s9" data-mood="gold">
+  <div class="media"><img class="fallback" src="media/s07.jpg" alt="Emperor Taizong Receiving the Tibetan Envoy"><video muted loop playsinline preload="none" data-video data-src="media/s07.web.mp4"></video></div>
+  <div class="shade"></div>
+  <div class="figure-copy">
+    <div class="kicker" data-a>Figure painting<span class="zh">人物画</span></div>
+    <h2 data-a style="--d:90">Status written in size<span class="zh">以大小定尊卑</span></h2>
+    <div class="card" data-a="left" style="--d:270"><h3>Three characteristics<span class="zh">三个特点</span></h3><p>Characters without backgrounds; posture over bodily proportion; no shadow on the face.</p></div>
+    <div class="card" data-a="left" style="--d:420"><h3>Yan Liben<span class="zh">阎立本</span></h3><p>Emperor Taizong is much larger than the court ladies. The higher the status, the larger the figure.</p></div>
+  </div>
+  <div class="figure-note" data-a="right" style="--d:600"><p><b>Faces tell the story:</b> the red-robed official, the deferential Tibetan envoy and the nervous translator each have a distinct expression.<br><br><b>Liang Kai's <i>Li Bai's Chant</i>:</b> four or five lines show wide sleeves, hands behind the back and a slow walk.</p></div>
+  <div class="source"><b>Textbook:</b> Chapter 7, pp.154–155 · 教材第七章</div>
+  <div class="slide-index">09 / 11</div>
+</section>
+
+<section class="slide" id="s10" data-mood="seal">
+  <div class="content">
+    <div class="kicker" data-a>Flower &amp; bird<span class="zh">花鸟画</span></div>
+    <h2 data-a style="--d:90">Four plants, four virtues<span class="zh">四君子</span></h2>
+  </div>
+  <div class="noble-grid">
+    <div class="noble" data-a="zoom" style="--d:250"><div class="media"><img class="fallback" src="media/s08a.jpg" alt="Plum blossom"><video muted loop playsinline preload="none" data-video data-src="media/v-plum.mp4"></video></div><div class="noble-label"><h3>梅</h3><p>Plum · strength in cold</p></div></div>
+    <div class="noble" data-a="zoom" style="--d:370"><div class="media"><img class="fallback" src="media/s08b.jpg" alt="Orchid"><video muted loop playsinline preload="none" data-video data-src="media/v-orchid.mp4"></video></div><div class="noble-label"><h3>兰</h3><p>Orchid · distance from fame</p></div></div>
+    <div class="noble" data-a="zoom" style="--d:490"><div class="media"><img class="fallback" src="media/s08c.jpg" alt="Bamboo"><video muted loop playsinline preload="none" data-video data-src="media/v-bamboo.mp4"></video></div><div class="noble-label"><h3>竹</h3><p>Bamboo · modesty &amp; integrity</p></div></div>
+    <div class="noble" data-a="zoom" style="--d:610"><div class="media"><img class="fallback" src="media/s08d.jpg" alt="Chrysanthemum"><video muted loop playsinline preload="none" data-video data-src="media/v-chrysanthemum.mp4"></video></div><div class="noble-label"><h3>菊</h3><p>Chrysanthemum · nobility</p></div></div>
+  </div>
+  <div class="noble-foot" data-a style="--d:760"><div class="culture">To appreciate flower-and-bird painting, we must see the culture behind the image.<span style="display:block;font-family:var(--sans);font-size:13px;color:#aeb9c8;margin-top:6px">不仅要看画面，还要看画面背后的文化。</span></div><div class="ethics"><b>Hibiscus Pheasant · 芙蓉锦鸡图</b><br>Five ethics: culture, military might, courage, friendship and trustworthiness.</div></div>
+  <div class="source"><b>Textbook:</b> Chapter 7, pp.155–156 · 教材第七章</div>
+  <div class="slide-index">10 / 11</div>
+</section>
+
+<section class="slide" id="s11" data-mood="seal">
+  <div class="media"><img class="fallback" src="media/s05.webp" alt="Ink landscape"><video muted loop playsinline preload="none" data-video data-src="media/v-ink-orbit.mp4"></video></div>
+  <div class="shade center"></div>
+  <div class="closing">
+    <div class="kicker" data-a>Conclusion<span class="zh">结语</span></div>
+    <h2 data-a style="--d:100">A window into Chinese culture<span class="zh">理解中国文化的一扇窗</span></h2>
+    <div class="summary" data-a style="--d:310"><span>Brush &amp; ink 笔墨</span><span>Line 线条</span><span>Blank 空白</span><span>Landscape 山水</span><span>Virtue 君子</span></div>
+    <div class="thanks" data-a style="--d:520">Thank you<span class="zh">谢谢大家</span></div>
+  </div>
+  <div class="source"><b>MD IRFAN HOSSAIN 艾比盖</b> · Understanding China · Chapter 7, Part 2 · 教材第七章</div>
+  <div class="slide-index">11 / 11</div>
+</section>
+
+</div></div>
+<div id="progress"><i></i></div>
+<div id="counter"></div>
+<div id="hint"></div>
+<div id="notes"></div>
+<div id="blackout"></div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var N=slides.length,cur=0,scale=1;
+  var tilt=document.getElementById('tilt'),progress=document.querySelector('#progress i'),counter=document.getElementById('counter');
+  var hint=document.getElementById('hint'),notes=document.getElementById('notes'),blackout=document.getElementById('blackout');
+  var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NOTES=[
+    '[0:00–0:18] Good morning, Professor and classmates. Chapter 7 is Calligraphy and Painting. My teammates covered calligraphy; my part is painting, 中国绘画. In the next four minutes, I want to show why a Chinese painting is not a picture of what the eye sees, but of what the mind feels.',
+    '[0:18–0:48] The old name for painting is danqing 丹青. Dan is vermilion, Chinese red; qing is the blue-green often seen in landscape painting. The chapter defines painting as not a true picture of what we see, but an expression of feelings, wisdom and morality. It is a window into Chinese culture and thought.',
+    '[0:48–1:15] Painting and calligraphy have the same origin. Early characters looked like pictures, and both arts use the same brush and ink. Painting adds red, yellow, cyan, green and white, from minerals and plants. The two main grounds are xuan paper 宣纸 and silk.',
+    '[1:15–1:48] The most characteristic form is the scroll: not fixed in a frame, but slowly unfolded. A hanging scroll opens downward on a wall. A handscroll 手卷 opens from right to left, and the viewer controls the pace. Zhang Zeduan\'s Qingming scroll reveals Bianjing, today Kaifeng, scene by scene. Albums open page by page; gongbi 工笔 is meticulous and bright, while xieyi 写意 uses simple black lines.',
+    '[1:48–2:20] Two signatures appear here. First, the beauty of the line: Wu Daozi\'s fluttering belt makes us feel the wind, and Dunhuang lines dance with rhythm. Second, scattered perspective 散点透视. Instead of one fixed viewpoint, the painter moves — across a thousand miles, up high mountains, or through five scenes of one night banquet on a single plane.',
+    '[2:20–2:52] Emperor Zhao Ji set a poetic line: “A spring walk even makes horseshoes fragrant.” A student painted horses and butterflies, without flowers, yet we smell them. Qi Baishi painted six tadpoles for “frog croaks ten miles out of the mountain spring,” and we hear the frogs. A moon is enough for night; blank paper between rocks becomes cloud and mist. The picture is limited, but imagination is not.',
+    '[2:52–3:18] Chinese painting has three major themes: landscape 山水, flower-and-bird 花鸟, and figure 人物. Landscape held the highest status. Confucius said the benevolent love mountains and the wise love water. People in landscapes are painted small because nature is great and people belong to it. Landscape may be ink-and-wash or blue-and-green.',
+    '[3:18–3:48] Wang Ximeng\'s A Thousand Li of Rivers and Mountains begins with ink, then adds blue-green colour. The sky is dark blue above and lighter below; the water is green-grey. Its delicacy expresses the painter\'s love and good wishes for his country. Huang Gongwang\'s Fuchun Mountain Residence is different: simple forms, very light ink, early autumn, villages and fishing boats — a feeling of peace.',
+    '[3:48–4:15] Figure painting has three characteristics: characters without backgrounds, posture over proportion, and no facial shadow. In Yan Liben\'s Emperor Taizong Receiving the Tibetan Envoy, the emperor is much larger than the court ladies because status is shown through size. The official, envoy and translator have different expressions. Liang Kai needed only four or five lines for Li Bai\'s walk and wide sleeves.',
+    '[4:15–4:40] Flower-and-bird painting carries cultural meaning. The Four Noblemen 四君子 are plum, orchid, bamboo and chrysanthemum: strength in cold, distance from fame, modesty and integrity, and nobility. Huizong\'s Hibiscus Pheasant represents five ethics — culture, military might, courage, friendship and trustworthiness. We must see the culture behind the image.',
+    '[4:40–4:48] A Chinese painting is a window: brush and ink, line and blank, landscape and virtue. It shows how a culture looks at the world. Thank you for listening. 谢谢大家。'
+  ];
+  function fit(){
+    scale=Math.min(innerWidth/1280,innerHeight/720)*.985;
+    tilt.style.setProperty('--scale',scale);
+  }
+  addEventListener('resize',fit);fit();
+  slides.forEach(function(s,i){
+    s.style.setProperty('--ry',(((i*37)%9)-4)+'deg');
+    s.style.setProperty('--rx',(((i*23)%7)-3)+'deg');
+  });
+  var MOODS={
+    ink:{a:[8,11,15],b:[37,45,55],accent:[157,171,187]},
+    gold:{a:[28,21,11],b:[74,55,25],accent:[208,173,90]},
+    malachite:{a:[8,24,20],b:[24,61,50],accent:[88,164,133]},
+    azurite:{a:[8,16,28],b:[24,48,79],accent:[101,151,201]},
+    seal:{a:[26,10,8],b:[65,24,18],accent:[203,91,65]}
+  };
+  var cv=document.getElementById('bg'),cx=cv.getContext('2d'),W=0,H=0,DPR=Math.min(2,devicePixelRatio||1);
+  function size(){W=cv.width=innerWidth*DPR;H=cv.height=innerHeight*DPR;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';}
+  addEventListener('resize',size);size();
+  var blobs=[],motes=[],i,j;
+  for(i=0;i<9;i++)blobs.push({x:Math.random(),y:Math.random(),r:.16+Math.random()*.28,vx:(Math.random()-.5)*.00013,vy:(Math.random()-.5)*.0001,p:Math.random()*6.28});
+  for(j=0;j<46;j++)motes.push({x:Math.random(),y:Math.random(),s:.4+Math.random()*1.2,v:.00005+Math.random()*.00016,p:Math.random()*6.28});
+  var moodCur={a:[8,11,15],b:[37,45,55],accent:[157,171,187]},moodTgt=moodCur,t0=performance.now();
+  function setMood(name){moodTgt=MOODS[name]||MOODS.ink;t0=performance.now();}
+  function lerp(a,b,t){return a+(b-a)*t}
+  function mixc(a,b,t){return [lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)]}
+  var px=0,py=0,tx=0,ty=0;
+  addEventListener('pointermove',function(e){tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;});
+  function frame(ts){
+    var k=Math.min(1,(ts-t0)/1400),g,X,Y,R,rg,ac,m,o,L,x,y,base,amp,off;
+    moodCur={a:mixc(moodCur.a,moodTgt.a,k*.06),b:mixc(moodCur.b,moodTgt.b,k*.06),accent:mixc(moodCur.accent,moodTgt.accent,k*.06)};
+    px+=(tx-px)*.04;py+=(ty-py)*.04;
+    g=cx.createLinearGradient(0,0,W,H);g.addColorStop(0,'rgb('+moodCur.a.map(Math.round)+')');g.addColorStop(1,'rgb('+moodCur.b.map(Math.round)+')');
+    cx.globalCompositeOperation='source-over';cx.fillStyle=g;cx.fillRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+    for(i=0;i<blobs.length;i++){var b=blobs[i];b.x+=b.vx+Math.sin(ts/9000+b.p)*.00006;b.y+=b.vy+Math.cos(ts/11000+b.p)*.00004;if(b.x<-.4)b.x=1.4;if(b.x>1.4)b.x=-.4;if(b.y<-.4)b.y=1.4;if(b.y>1.4)b.y=-.4;R=b.r*Math.min(W,H);X=(b.x+px*.04)*W;Y=(b.y+py*.04)*H;rg=cx.createRadialGradient(X,Y,0,X,Y,R);ac=moodCur.accent.map(Math.round);rg.addColorStop(0,'rgba('+ac+',0.05)');rg.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=rg;cx.beginPath();cx.arc(X,Y,R,0,6.283);cx.fill();}
+    cx.fillStyle='rgba('+moodCur.accent.map(Math.round)+',0.32)';
+    for(m=0;m<motes.length;m++){o=motes[m];o.y-=o.v;if(o.y<-.02){o.y=1.02;o.x=Math.random();}X=(o.x+px*.02)*W+Math.sin(ts/2600+o.p)*7*DPR;Y=o.y*H;cx.globalAlpha=.1+.2*(.5+.5*Math.sin(ts/1800+o.p));cx.beginPath();cx.arc(X,Y,o.s*DPR,0,6.283);cx.fill();}
+    cx.globalAlpha=1;cx.globalCompositeOperation='source-over';cx.fillStyle='rgba(0,0,0,.32)';
+    for(L=0;L<2;L++){base=H*(.79+L*.09);amp=H*(.09-L*.035);off=(px*(13+L*9)+cur*38*(L?1:-1))*DPR;cx.beginPath();cx.moveTo(-50,H+50);for(x=-50;x<=W+50;x+=38*DPR){y=base-Math.abs(Math.sin((x+off)/(500*DPR)+L*1.7))*amp-Math.sin((x+off)/(165*DPR))*amp*.17;cx.lineTo(x,y);}cx.lineTo(W+50,H+50);cx.closePath();cx.fill();}
+    requestAnimationFrame(frame);
+  }
+  if(!reduceMotion)requestAnimationFrame(frame);else{cx.fillStyle='#080b0f';cx.fillRect(0,0,W,H);}
+  var videos=[].slice.call(document.querySelectorAll('video[data-video]'));
+  videos.forEach(function(v){
+    var s=v.closest('.slide'),wrap=v.closest('.media');if(!s._videos)s._videos=[];s._videos.push(v);v._slide=s;v._wrap=wrap;v._loaded=false;v._unloadTimer=null;
+    v.addEventListener('canplay',function(){if(v._slide.classList.contains('active')){wrap.classList.add('has-video');try{var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}});
+    v.addEventListener('playing',function(){if(v._slide.classList.contains('active'))wrap.classList.add('has-video');});
+    v.addEventListener('error',function(){wrap.classList.remove('has-video');});
+  });
+  function startVideo(v,delay){
+    clearTimeout(v._unloadTimer);
+    setTimeout(function(){
+      if(!v._slide.classList.contains('active'))return;
+      if(!v._loaded){v.src=v.getAttribute('data-src');v.preload='auto';v.load();v._loaded=true;}
+      try{var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}
+    },reduceMotion?0:delay);
+  }
+  function stopVideo(v){
+    clearTimeout(v._unloadTimer);
+    try{v.pause();v.currentTime=0;}catch(e){}
+    v._wrap.classList.remove('has-video');
+    v._unloadTimer=setTimeout(function(){if(!v._slide.classList.contains('active')){v.preload='none';v.removeAttribute('src');v.load();v._loaded=false;}},1250);
+  }
+  function updateNotes(){
+    var t=(NOTES[cur].match(/\[([^\]]+)\]/)||[])[1]||'';
+    notes.innerHTML='<b>SPEAKER SCRIPT · SLIDE '+(cur+1)+' · <span class="time">'+t+'</span></b>'+NOTES[cur].replace(/^\[[^\]]+\]\s*/,'');
+  }
+  function place(){
+    slides.forEach(function(s,i){
+      s.classList.remove('active','deep','past');
+      if(i===cur)s.classList.add('active');else if(i<cur)s.classList.add('past');else s.classList.add('deep');
+      (s._videos||[]).forEach(function(v,vi){if(i===cur)startVideo(v,vi*120);else stopVideo(v);});
+    });
+    progress.style.width=((cur+1)/N*100)+'%';
+    counter.textContent=String(cur+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
+    updateNotes();setMood(slides[cur].getAttribute('data-mood'));
+    if(history.replaceState)history.replaceState(null,'','#'+(cur+1));
+  }
+  function go(n){n=Math.max(0,Math.min(N-1,n));if(n===cur&&slides[cur].classList.contains('active'))return;cur=n;place();}
+  function next(){go(cur+1)}function prev(){go(cur-1)}
+  function flash(m){hint.textContent=m;hint.classList.add('on');clearTimeout(flash.t);flash.t=setTimeout(function(){hint.classList.remove('on');},2300);}
+  function fullscreen(){var d=document.documentElement;if(!document.fullscreenElement)d.requestFullscreen&&d.requestFullscreen();else document.exitFullscreen&&document.exitFullscreen();}
+  addEventListener('keydown',function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    var k=e.key;
+    if(blackout.classList.contains('on')&&k!=='b'&&k!=='B'&&k!=='.'){blackout.classList.remove('on');return;}
+    switch(k){
+      case 'ArrowRight':case 'ArrowDown':case 'PageDown':case ' ':case 'Enter':e.preventDefault();next();break;
+      case 'ArrowLeft':case 'ArrowUp':case 'PageUp':case 'Backspace':e.preventDefault();prev();break;
+      case 'Home':e.preventDefault();go(0);break;
+      case 'End':e.preventDefault();go(N-1);break;
+      case 'b':case 'B':case '.':e.preventDefault();blackout.classList.toggle('on');break;
+      case 'f':case 'F':case 'F5':e.preventDefault();fullscreen();break;
+      case 'n':case 'N':e.preventDefault();notes.classList.toggle('on');break;
+      case '?':flash('→ / clicker next · ← back · F fullscreen · B black · N script');break;
+    }
+  });
+  addEventListener('click',function(e){if(e.target.closest('#notes'))return;(e.clientX/innerWidth<.28)?prev():next();});
+  var sx=null;
+  addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)(dx<0?next():prev());},{passive:true});
+  addEventListener('hashchange',function(){var h=parseInt(location.hash.slice(1),10);if(h)go(h-1);});
+  document.addEventListener('visibilitychange',function(){var active=slides[cur];(active._videos||[]).forEach(function(v){if(document.hidden)stopVideo(v);else startVideo(v,0);});});
+  (function tiltLoop(){if(!reduceMotion)tilt.style.transform='translate(-50%,-50%) scale('+scale+') rotateY('+(px*3.1)+'deg) rotateX('+(-py*2.1)+'deg)';requestAnimationFrame(tiltLoop);})();
+  var start=parseInt(location.hash.slice(1),10);cur=start>0?Math.min(N,start)-1:0;place();
+  flash('Bluetooth clicker ready · F fullscreen · N speaker script');
+})();
+</script>
+</body>
+</html>

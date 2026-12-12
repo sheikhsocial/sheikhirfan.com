@@ -1,425 +1,1191 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>China’s FDI Policy &amp; the Tesla Shanghai Gigafactory — Irfan Hossain</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 11 Part 2 — One product. Many borders. | MD Irfan Hossain</title>
 <style>
 :root{
-  --navy:#14213d; --navy2:#1d2f55; --cream:#f5f1e8; --sand:#ebe5d6; --card:#fffdf7;
-  --red:#b5402b; --teal:#1f6f78; --ink:#1b2236; --mute:#6b7280;
-  --ease:cubic-bezier(.2,.7,.2,1);
+  --bg:#0b1226;--paper:#f7f0dd;--paper2:#fffaf0;--ink:#101a33;--mut:#5b6580;
+  --red:#e0483a;--blue:#4f8dff;--green:#27b27a;--amber:#ffbf3c;--teal:#22c3b5;--vio:#a98bff;--gold:#ffd57a;
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype","Noto Serif","Songti SC","SimSun",serif;
+  --sans:"Segoe UI","Helvetica Neue",Arial,"Noto Sans","PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans CJK JP",system-ui,sans-serif;
+  --zhf:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC","Noto Sans CJK JP","SimHei",sans-serif;
+  --bn:"Nirmala UI","Noto Sans Bengali","Kohinoor Bangla","Siyam Rupali","Vrinda",sans-serif;
+  --ease:cubic-bezier(.2,.75,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#0b1224;overflow:hidden;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink)}
+html,body{height:100%;background:#050914;overflow:hidden;font-family:var(--sans);-webkit-font-smoothing:antialiased}
 #viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-#stage{position:relative;width:1280px;height:720px;flex:none;transform-origin:center center;overflow:hidden;background:var(--cream);box-shadow:0 20px 80px rgba(0,0,0,.5)}
-.slide{position:absolute;inset:0;padding:52px 72px 64px;opacity:0;visibility:hidden;transition:opacity .55s var(--ease),visibility 0s .55s;background:var(--cream)}
-.slide.sand{background:var(--sand)}
-.slide.dark{background:var(--navy);color:#fff}
-.slide.active{opacity:1;visibility:visible;transition:opacity .55s var(--ease),visibility 0s}
-/* animation primitives */
-[data-a]{opacity:0;transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--d,0) * 1ms)}
-[data-a="up"]{transform:translateY(26px)}
-[data-a="left"]{transform:translateX(-36px)}
-[data-a="right"]{transform:translateX(36px)}
-[data-a="zoom"]{transform:scale(.94)}
-.slide.active [data-a]{opacity:1;transform:none}
-.kicker{font-size:15px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
-.dark .kicker{color:#e8765f}
-h1,h2{font-weight:800;letter-spacing:-.02em;color:var(--navy)}
-.dark h1,.dark h2{color:#fff}
-h2{font-size:50px;margin:12px 0 34px;line-height:1.1}
-.card{background:var(--card);border-radius:14px;padding:22px 24px;box-shadow:0 1px 0 rgba(20,33,61,.06),0 10px 26px rgba(20,33,61,.07)}
-.card.navy{background:var(--navy);color:#fff}
-.card h3{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
-.card.navy h3{color:#e8765f}
-.card .big{font-size:34px;font-weight:800;color:var(--navy);margin-bottom:8px;line-height:1.15}
-.card.navy .big{color:#fff}
-.card p{font-size:21px;line-height:1.5;color:#3a4256}
-.card.navy p{color:#d6dcef}
-.src{position:absolute;left:72px;right:140px;bottom:30px;font-size:14px;color:var(--mute)}
-.dark .src{color:#8f9bbd}
-.grid{display:grid;gap:20px}
-.g4{grid-template-columns:repeat(4,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:1fr 1fr}
+#stage{position:relative;width:1280px;height:720px;flex:none;transform-origin:center center;overflow:hidden;color:#fff;
+  background:radial-gradient(1100px 650px at 28% 22%,#16245a 0,#0b1226 58%,#060a18 100%)}
+/* ---------- map ---------- */
+#mapwrap{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;transition:transform 1.25s cubic-bezier(.65,0,.25,1);will-change:transform}
+#mapwrap canvas{position:absolute;left:0;top:0;width:1280px;height:720px;transition:opacity .9s ease}
+#mapgeo,#mapinc{opacity:0}
+#mapfx{pointer-events:none}
+/* ---------- slides ---------- */
+.slide{position:absolute;inset:0;padding:42px 60px 56px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s .45s}
+.slide.active{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .6s ease .12s,visibility 0s}
+[data-s]{opacity:0;transform:translateY(26px);transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:calc(var(--d,0) * 1ms)}
+[data-s][data-a="left"]{transform:translateX(-44px)}
+[data-s][data-a="right"]{transform:translateX(44px)}
+[data-s][data-a="zoom"]{transform:scale(.9)}
+[data-s][data-a="fade"]{transform:none}
+[data-s].on{opacity:1;transform:none}
+.sec{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:16px;text-transform:uppercase;color:var(--c,#fff)}
+.sec i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c,#fff);box-shadow:0 0 0 5px color-mix(in srgb,var(--c,#fff) 28%,transparent)}
+h1,h2,h3{font-family:var(--serif);font-weight:800;letter-spacing:-.01em;color:#fff;line-height:1.05}
+h2{font-size:56px;margin-top:8px}
+.zh{font-family:var(--zhf);font-weight:600;color:var(--gold);letter-spacing:0}
+h2 .zh,h1 .zh{display:block;font-size:.46em;margin-top:6px;font-family:var(--zhf)}
+.zhs{font-family:var(--zhf);color:var(--gold);font-weight:600}
+.paper .zhs,.paper .zh{color:#a2581a}
+.glass{background:rgba(8,14,32,.78);border:1px solid rgba(255,255,255,.14);border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.paper{background:linear-gradient(180deg,var(--paper2),var(--paper));color:var(--ink);border-radius:18px;padding:20px 26px;box-shadow:0 16px 40px rgba(0,0,0,.4);position:relative;border-left:8px solid var(--c,var(--amber))}
+.paper h3{font-family:var(--sans);font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--red));font-weight:800;margin-bottom:6px}
+.paper p,.paper li{font-size:28px;line-height:1.25;color:var(--ink);font-weight:600}
+.paper .zhs{font-size:22px;display:block;margin-top:6px;line-height:1.3}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;font-weight:800;font-size:24px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff}
+.tag{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:6px;vertical-align:middle;margin-left:8px}
+.tag.rep{background:#dbe8ff;color:#1c4ba6}.tag.ill{background:#e8e4d6;color:#5b5440;border:1px dashed #a39a7b}
+.dark .tag.rep,.glass .tag.rep{background:#1f3a78;color:#cfe0ff}.glass .tag.ill{background:#2b3250;color:#c9cfe6;border-color:#6b7399}
+.ex{display:flex;gap:14px;align-items:flex-start;margin-top:12px;padding:12px 16px;border-radius:14px;background:rgba(16,26,51,.07);border:1px dashed rgba(16,26,51,.3)}
+.ex .co{flex:none;font-weight:900;font-size:20px;color:#fff;background:var(--ink);padding:6px 12px;border-radius:8px;white-space:nowrap}
+.ex p{font-size:23px;font-weight:600;line-height:1.25}
+.ex small{display:block;font-size:15px;color:var(--mut);font-weight:700;letter-spacing:.06em;margin-top:2px}
+.qcard{border:3px double var(--red);background:linear-gradient(180deg,#fff7e6,#fbeed0);color:var(--ink);border-radius:16px;padding:18px 24px;position:relative;transform-origin:left center}
+.qcard .qn{position:absolute;top:-16px;left:18px;background:var(--red);color:#fff;font-weight:900;font-size:18px;letter-spacing:.12em;padding:4px 12px;border-radius:8px}
+.qcard p{font-family:var(--serif);font-size:34px;font-weight:800;line-height:1.12;margin-top:8px}
+.qcard .zhs{color:#a2581a;font-size:22px;display:block;margin-top:6px}
+.acard{border-left:8px solid var(--green);background:linear-gradient(180deg,#f4fff6,#e5f6e9);color:var(--ink);border-radius:16px;padding:16px 24px}
+.acard h3{font-family:var(--sans);font-size:15px;letter-spacing:.14em;color:#157a4b;margin-bottom:4px;font-weight:900}
+.acard p{font-size:29px;font-weight:700;line-height:1.2;color:var(--ink)}
+.acard .zhs{color:#8a4b12;font-size:22px;display:block;margin-top:5px}
+.kbd{display:inline-block;border:2px solid currentColor;border-radius:6px;padding:0 8px;font-weight:800;font-size:.85em}
+/* ---------- title ---------- */
+.s-title::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 600px at 18% 52%,rgba(7,11,26,.88),rgba(7,11,26,.0) 70%)}
+.s-title .wrap{position:relative;display:flex;flex-direction:column;height:100%;justify-content:center;padding-bottom:30px}
+.s-title h1{font-size:104px;line-height:.98;margin:18px 0 18px}
+.s-title .lead{font-size:34px;font-weight:600;color:#dbe4ff;line-height:1.25}
+.s-title .zhline{font-family:var(--zhf);font-size:26px;color:var(--gold);margin-top:10px}
+.s-title .byline{margin-top:34px;font-size:24px;font-weight:600;color:#c9d4f5;border-top:2px solid rgba(255,255,255,.25);padding-top:16px;max-width:900px;line-height:1.45}
+.s-title .byline b{color:#fff;letter-spacing:.06em}
+/* ---------- generic layout ---------- */
+.row{display:flex;gap:22px}
+.col{display:flex;flex-direction:column}
+.grow{flex:1}
+.abs{position:absolute}
+/* S2 */
+.s2cards{position:absolute;left:60px;right:60px;bottom:54px;display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:20px}
+.s2cards .paper{padding:16px 22px}
+.s2cards .big{font-family:var(--serif);font-size:44px;font-weight:900;color:var(--ink);line-height:1}
+.s2cards p{font-size:25px}
+/* S3 */
+.s3-left{position:absolute;left:60px;top:150px;width:600px}
+.mrow{display:flex;align-items:center;gap:16px;padding:12px 18px;margin-bottom:12px;background:linear-gradient(180deg,var(--paper2),var(--paper));border-radius:16px;color:var(--ink);box-shadow:0 10px 26px rgba(0,0,0,.35);position:relative}
+.mrow .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;font-size:24px;display:flex;align-items:center;justify-content:center}
+.mrow .t{font-size:26px;font-weight:800;line-height:1.1}
+.mrow .t small{display:block;font-size:20px;font-weight:600;color:var(--mut);margin-top:2px}
+.mrow .zhs{font-size:19px;display:block;color:#a2581a;font-weight:700}
+.mrow.first{outline:4px solid var(--amber);outline-offset:2px}
+.start{position:absolute;right:-12px;top:-16px;background:var(--amber);color:#2a1b00;font-weight:900;font-size:15px;letter-spacing:.12em;padding:5px 12px;border-radius:8px;transform:rotate(4deg);opacity:0;transition:opacity .5s}
+.mrow.first.hot .start{opacity:1}
+.fcast{position:absolute;left:60px;right:60px;bottom:48px;padding:12px 22px;font-size:23px;font-weight:700;color:#e6ecff;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.fcast b{color:var(--amber);letter-spacing:.1em;font-size:16px}
+.fcast .zhs{font-size:19px;flex-basis:100%;margin-top:-4px}
+.s3-right{position:absolute;right:60px;top:150px;width:520px}
+/* S4 */
+.reasons{position:absolute;left:60px;top:150px;display:flex;flex-direction:column;gap:12px;width:440px}
+.reasons .chip{font-size:23px;white-space:nowrap;background:rgba(8,14,32,.82);justify-content:flex-start}
+.lens{position:absolute;right:60px;top:46px;text-align:right}
+.lens .big{font-family:var(--serif);font-size:44px;font-weight:800;line-height:1.05;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.lens .sub{font-size:23px;font-weight:600;color:#e5ebff;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.lens .zhs{font-size:22px;display:block}
+.legend{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:flex-end;margin-top:10px;max-width:560px;margin-left:auto}
+.legend span{font-size:16px;font-weight:700;color:#fff;background:rgba(8,14,32,.7);padding:3px 10px 3px 8px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.s4cards{position:absolute;left:60px;right:60px;bottom:46px;display:grid;grid-template-columns:1fr 1.25fr;gap:20px}
+.s4cards .qcard p{font-size:30px}
+.s4cards .acard p{font-size:26px}
+.s4cards .ex{margin-top:8px}
+.s4cards .ex p{font-size:21px}
+/* S5 */
+.fourp{position:absolute;left:60px;right:60px;top:168px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pcard{background:linear-gradient(180deg,var(--paper2),var(--paper));border-radius:20px;color:var(--ink);padding:0 0 18px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.pcard .band{background:var(--c);color:#fff;padding:14px 20px 12px;font-family:var(--serif);font-size:40px;font-weight:900;line-height:1}
+.pcard .band small{display:block;font-family:var(--zhf);font-size:20px;font-weight:700;margin-top:4px;opacity:.95}
+.pcard .d{padding:14px 20px 4px;font-size:25px;font-weight:700;line-height:1.2}
+.pcard .e{margin:10px 16px 0;padding:10px 12px;border-radius:12px;background:rgba(16,26,51,.07);border:1px dashed rgba(16,26,51,.3);font-size:21px;font-weight:700;line-height:1.2}
+.pcard .e b{display:block;font-size:14px;letter-spacing:.1em;color:var(--mut);text-transform:uppercase;margin-bottom:2px}
+/* S6 */
+.s6svg{position:absolute;left:60px;top:150px;width:700px;height:500px;padding:10px}
+.s6def{position:absolute;right:60px;top:160px;width:430px;display:flex;flex-direction:column;gap:16px}
+.s6def .paper{padding:14px 20px}
+.s6def .paper p{font-size:25px}
+/* S7 */
+.s7chart{position:absolute;left:50px;top:140px;width:740px;height:520px;padding:6px 10px}
+.s7right{position:absolute;right:50px;top:150px;width:430px;display:flex;flex-direction:column;gap:16px}
+.draw{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len,1000);stroke-dashoffset:var(--len,1000);transition:stroke-dashoffset 1.8s cubic-bezier(.5,0,.2,1);opacity:1!important;transform:none!important}
+.draw.on{stroke-dashoffset:0}
+.big-num{font-family:var(--serif);font-size:84px;font-weight:900;color:var(--gold);line-height:1}
+/* S8 */
+.s8bars{position:absolute;left:60px;top:150px;width:470px;height:430px;padding:20px 24px}
+.bars2{display:flex;gap:46px;align-items:flex-end;height:280px;margin-top:12px;padding:0 20px;border-bottom:3px solid rgba(255,255,255,.5)}
+.bar2{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.bar2 .v{font-size:30px;font-weight:900;margin-bottom:6px}
+.bar2 .b{width:100%;border-radius:10px 10px 0 0;transform-origin:bottom;transform:scaleY(0);transition:transform 1.4s cubic-bezier(.3,.8,.2,1)}
+.bar2 .b.on,.on .bar2 .b{transform:scaleY(1)}
+.bar2 .l{position:absolute;margin-top:6px}
+.barlbl{display:flex;gap:46px;padding:8px 20px 0;font-size:23px;font-weight:800;text-align:center}
+.barlbl div{flex:1}
+.s8right{position:absolute;right:60px;top:150px;width:640px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.s8right .paper{padding:12px 16px 14px;border-left-width:6px}
+.s8right .paper h3{font-size:19px;letter-spacing:.04em;text-transform:none;margin-bottom:2px}
+.s8right .paper p{font-size:21px;font-weight:600;line-height:1.2}
+.s8right .paper .zhs{font-size:17px;margin-top:3px}
+.s8right .paper small{display:block;margin-top:6px;font-size:16px;font-weight:700;color:var(--mut)}
+.s8strip{position:absolute;left:60px;right:60px;bottom:48px;padding:12px 22px;font-size:23px;font-weight:700;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.s8strip b{color:var(--amber);font-size:16px;letter-spacing:.1em}
+/* S9 */
+.chan{position:absolute;left:50px;right:50px;top:160px;height:210px}
+.node{position:absolute;top:30px;width:240px;height:150px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:28px;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.node small{font-family:var(--zhf);font-size:21px;font-weight:700;opacity:.95;margin-top:4px}
+.node.p{left:0;background:#f7f0dd;color:var(--ink)}
+.node.m{left:50%;margin-left:-135px;width:270px;background:var(--c,var(--amber));color:#1f1500}
+.node.b{right:0;background:#f7f0dd;color:var(--ink)}
+.chan svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.flowline{stroke:#fff;stroke-width:4;fill:none;stroke-dasharray:10 12;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-44}}
+.six{position:absolute;left:50px;right:50px;top:392px;display:flex;gap:12px;flex-wrap:wrap}
+.six .chip{font-size:24px;background:rgba(8,14,32,.85)}
+.s9cards{position:absolute;left:50px;right:50px;bottom:44px;display:grid;grid-template-columns:.82fr 1.4fr;gap:18px;align-items:end}
+.s9cards .qcard p{font-size:30px}
+.s9cards .acard p{font-size:25px}
+.s9cards .ex p{font-size:20px}
+.s9cards .ex{margin-top:8px;padding:8px 12px}
+/* S10 */
+.tools{position:absolute;left:60px;right:60px;top:158px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tool{background:rgba(8,14,32,.82);border:2px solid rgba(255,255,255,.22);border-radius:18px;padding:14px 16px}
+.tool b{display:block;font-size:27px;line-height:1.1;font-weight:900;color:#fff}
+.tool span{display:block;font-size:21px;font-weight:600;color:#dbe4ff;margin-top:6px;line-height:1.2}
+.tool .zhs{font-size:19px;margin-top:4px}
+.s10q{position:absolute;left:60px;top:352px;width:520px}
+.versus{position:absolute;left:60px;right:60px;top:352px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.versus .paper{min-height:300px;padding:16px 22px 16px}
+.versus .paper h3{font-size:20px;letter-spacing:.06em;text-transform:none}
+.versus p{font-size:25px}
+.versus .ex p{font-size:20px}
+.bottle{position:absolute;right:20px;top:14px;width:84px;height:150px}
+.fridge{position:absolute;right:16px;top:14px;width:150px;height:150px}
+.hammer{transform-origin:20% 90%;animation:swing 3.2s ease-in-out infinite}
+@keyframes swing{0%,55%,100%{transform:rotate(-38deg)}70%{transform:rotate(24deg)}78%{transform:rotate(-8deg)}}
+.crack{stroke-dasharray:90;stroke-dashoffset:90;animation:crk 3.2s ease infinite}
+@keyframes crk{0%,66%{stroke-dashoffset:90}74%,96%{stroke-dashoffset:0}100%{stroke-dashoffset:90}}
+.fr{animation:shk 3.2s ease infinite;transform-origin:50% 100%}
+@keyframes shk{0%,68%,100%{transform:none}72%{transform:translateX(-4px) rotate(-2deg)}76%{transform:translateX(4px) rotate(2deg)}}
+.nick{position:relative;height:52px;margin-top:6px}
+.nick span{position:absolute;left:0;top:0;font-size:36px;font-weight:900;color:#c4271d;opacity:0;font-family:var(--serif);animation:nk 6s infinite}
+.nick span:nth-child(2){animation-delay:2s}.nick span:nth-child(3){animation-delay:4s}
+.nick span em{font-style:normal;font-family:var(--zhf);font-size:26px;color:#8a4b12;margin-left:10px}
+@keyframes nk{0%{opacity:0;transform:translateY(14px)}6%,28%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(-14px)}}
+/* S11 */
+.s11left{position:absolute;left:60px;top:150px;width:420px;display:flex;flex-direction:column;gap:16px}
+.s11goods{position:absolute;left:60px;right:60px;bottom:48px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.s11goods .chip{background:rgba(8,14,32,.86);font-size:23px}
+.s11goods b{font-size:16px;letter-spacing:.1em;color:var(--teal)}
+.s11stat{position:absolute;right:60px;top:150px;width:360px;padding:16px 22px}
+.s11stat .big-num{font-size:70px;color:var(--teal)}
+.s11stat p{font-size:21px;font-weight:600;color:#e6ecff;line-height:1.25}
+/* S12 */
+.s12g{position:absolute;left:60px;right:60px;top:158px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px 24px}
+.s12g .paper{padding:14px 20px 14px}
+.s12g .paper p{font-size:26px}
+.s12h{position:absolute;left:60px;top:150px;font-weight:900;letter-spacing:.14em;font-size:16px}
+/* S13 */
+.s13top{position:absolute;left:60px;right:60px;top:138px;display:flex;gap:16px;align-items:stretch}
+.s13top .paper{padding:12px 20px;flex:1.35}
+.s13top .paper p{font-size:25px}
+.s13top .chips{display:flex;flex-direction:column;gap:8px;flex:1}
+.s13top .chip{font-size:22px;padding:5px 14px;background:rgba(8,14,32,.85);justify-content:flex-start}
+.tp{position:absolute;left:60px;right:60px;top:292px;height:298px;padding:12px 20px}
+.tp .co{position:absolute;top:12px;width:300px;height:274px;border-radius:16px;padding:12px 16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18)}
+.tp .co h4{font-size:22px;font-weight:900;line-height:1.1}
+.tp .co h4 small{display:block;font-size:17px;font-weight:700;color:var(--gold);margin-top:2px}
+.tp .co.h{left:20px;border-top:6px solid #ff7b6b}
+.tp .co.l{right:20px;border-top:6px solid #4fd2a0}
+.tp .meter{position:absolute;left:16px;right:16px;bottom:12px;height:150px;display:flex;gap:30px;align-items:flex-end;justify-content:center}
+.tp .m{width:100px;display:flex;flex-direction:column;align-items:center}
+.tp .m .b{width:100%;border-radius:8px 8px 0 0;transform-origin:bottom;transform:scaleY(var(--v,0));transition:transform 1.2s cubic-bezier(.3,.8,.2,1);height:110px}
+.tp .m .n{font-size:26px;font-weight:900;font-variant-numeric:tabular-nums;margin-bottom:3px}
+.tp .m .t{font-size:16px;font-weight:700;color:#cfd8f5;margin-top:3px}
+.tp .belt{position:absolute;left:350px;right:350px;top:70px;height:150px;text-align:center}
+.tp .belt .line{position:absolute;left:0;right:0;top:78px;border-top:5px dashed rgba(255,255,255,.55)}
+.tp .crate{position:absolute;top:46px;left:8px;font-size:46px;transition:transform 1.6s cubic-bezier(.5,0,.2,1)}
+.tp .crate.go{transform:translateX(150px)}
+.tp .price{position:absolute;left:50%;top:0;transform:translateX(-50%);background:var(--amber);color:#1f1500;font-weight:900;font-size:36px;padding:6px 16px;border-radius:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tp .price small{font-size:14px;display:block;letter-spacing:.1em}
+.tp .tot{position:absolute;left:50%;bottom:0;transform:translateX(-50%);text-align:center;font-size:20px;font-weight:800}
+.tp .tot b{display:block;font-size:54px;font-family:var(--serif);color:var(--gold);line-height:1;font-variant-numeric:tabular-nums}
+.s13gsk{position:absolute;left:60px;right:60px;bottom:46px;display:flex;gap:16px;align-items:center}
+.s13gsk .ex{margin:0;flex:1}
+/* S14 */
+.s14chart{position:absolute;left:60px;top:150px;width:700px;height:470px;padding:16px 24px}
+.lad{display:flex;align-items:center;gap:14px;margin:10px 0}
+.lad .nm{width:230px;font-size:21px;font-weight:800;line-height:1.1}
+.lad .nm small{display:block;font-size:15px;font-weight:600;color:#cfd8f5;margin-top:2px;font-family:var(--zhf)}
+.lad .tr{flex:1;height:44px;position:relative}
+.lad .bar{position:absolute;left:0;top:0;height:100%;border-radius:0 10px 10px 0;width:calc(var(--w) * 1%);transform-origin:left;transform:scaleX(0);transition:transform 1.3s cubic-bezier(.3,.8,.2,1);display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-size:25px;font-weight:900;color:#111;font-variant-numeric:tabular-nums}
+.lad.on .bar,.lad .bar.on{transform:scaleX(1)}
+.lad[data-s]{transform:none}
+.grp{font-size:15px;font-weight:900;letter-spacing:.12em;margin:8px 0 0}
+.s14right{position:absolute;right:60px;top:150px;width:420px;display:flex;flex-direction:column;gap:16px}
+.s14right .ex p{font-size:20px}
+/* review */
+.rv .bigq{font-family:var(--serif);font-size:62px;font-weight:900;line-height:1.05;max-width:880px}
+.rv .bigq .zh{display:block;font-size:.42em;margin-top:8px}
+.rv .rtop{position:absolute;left:60px;top:44px;right:60px}
+.rv .rq{position:absolute;left:60px;top:126px;width:900px}
+.rv .rans{position:absolute;left:60px;top:300px;width:840px}
+.rv .rans .acard p{font-size:34px}
+.rv .rex{position:absolute;left:60px;right:60px;bottom:46px;display:grid;gap:14px}
+.rv .rex .paper{padding:12px 18px;border-left-width:6px}
+.rv .rex .paper h3{font-size:14px;margin-bottom:2px}
+.rv .rex .paper p{font-size:21px;font-weight:600;line-height:1.2}
+.rv .rex .paper .zhs{font-size:17px;margin-top:3px}
+.rv .rex .paper small{display:block;margin-top:4px;font-size:14px;color:var(--mut);font-weight:700}
+.stamp{position:absolute;right:70px;top:150px;width:210px;height:210px;border-radius:50%;border:8px solid var(--red);color:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--serif);font-weight:900;letter-spacing:.06em;transform:rotate(-14deg);opacity:0;background:rgba(224,72,58,.06);box-shadow:inset 0 0 0 4px rgba(224,72,58,.4)}
+.stamp b{font-size:34px;line-height:1}.stamp small{font-size:15px;letter-spacing:.2em;margin-top:4px}.stamp em{font-style:normal;font-size:72px;line-height:1}
+.stamp.on{animation:slam .6s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes slam{0%{opacity:0;transform:scale(3.2) rotate(-30deg)}60%{opacity:1}100%{opacity:.94;transform:scale(1) rotate(-14deg)}}
+.pp{position:absolute;right:60px;top:380px;display:flex;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(247,240,221,.12);border:1px dashed rgba(255,255,255,.35)}
+.pp i{width:46px;height:46px;border-radius:50%;border:3px dashed rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:20px;color:rgba(255,255,255,.45)}
+.pp i.done{border:3px solid var(--red);color:var(--red);background:rgba(224,72,58,.12);transform:rotate(-8deg)}
+.pp i.now.done{animation:slam .6s .2s both}
+/* sources */
+.srcs{position:absolute;left:60px;right:60px;top:128px;columns:2;column-gap:30px;font-size:17px;line-height:1.3;color:#e3e9ff}
+.srcs p{break-inside:avoid;margin-bottom:8px}
+.srcs b{color:#fff}
+.srcs .k{color:var(--amber);font-weight:800}
+.legendline{position:absolute;left:60px;right:60px;bottom:46px;display:flex;gap:18px;align-items:center;font-size:20px;font-weight:600;color:#e3e9ff}
+/* ---------- chrome ---------- */
+#prog{position:absolute;left:0;top:0;right:0;height:6px;display:flex;gap:3px;z-index:30;padding:0 3px}
+#prog i{flex:1;background:rgba(255,255,255,.16);position:relative;overflow:hidden;border-radius:0 0 3px 3px}
+#prog i b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--c);transition:width .5s var(--ease)}
+#seclabel{position:absolute;left:60px;bottom:14px;z-index:30;font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+#cnt{position:absolute;right:60px;bottom:14px;z-index:30;font-size:15px;font-weight:800;color:rgba(255,255,255,.75);font-variant-numeric:tabular-nums}
+#bn{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;z-index:31;font-family:var(--bn);font-size:22px;font-weight:600;color:#1d1300;background:var(--amber);padding:5px 18px;border-radius:999px;display:none;max-width:900px;text-align:center}
+#bn.on{display:block}
+#badges{position:absolute;right:60px;top:14px;z-index:31;display:flex;gap:8px}
+#badges span{font-size:13px;font-weight:900;letter-spacing:.12em;padding:3px 9px;border-radius:6px;background:rgba(255,255,255,.18);color:#fff;display:none}
+.calm #b-calm,.short #b-short{display:inline-block}
+#blank{position:absolute;inset:0;background:#000;z-index:60;display:none}#blank.on{display:block}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;font-size:15px;padding:9px 16px;border-radius:999px;z-index:300;opacity:0;transition:opacity .35s;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:200;background:#070b1a;color:#fff;display:none;overflow:auto;font-family:var(--sans)}
+.ov.on{display:block}
+.ov h2{font-size:34px;margin:0 0 14px}
+.ov .in{max-width:1180px;margin:0 auto;padding:30px 30px 50px}
+#help table{border-collapse:collapse;width:100%}
+#help td{padding:7px 10px;font-size:19px;border-bottom:1px solid rgba(255,255,255,.12);vertical-align:top}
+#help td:first-child{white-space:nowrap;font-weight:800;color:var(--amber);width:230px}
+#ovgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ovc{border:2px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 14px;cursor:pointer;background:rgba(255,255,255,.05);min-height:96px;position:relative}
+.ovc:hover,.ovc.cur{border-color:var(--amber);background:rgba(255,191,60,.1)}
+.ovc .n{font-weight:900;font-size:13px;letter-spacing:.12em;color:var(--c)}
+.ovc .t{font-size:18px;font-weight:700;margin-top:4px;line-height:1.2}
+.ovc .m{font-size:13px;color:#aab5d9;margin-top:6px}
+.ovc .sk{position:absolute;right:10px;top:10px;font-size:11px;font-weight:900;letter-spacing:.1em;background:#3a4570;border-radius:5px;padding:2px 6px}
+#qa .qi{border:1px solid rgba(255,255,255,.2);border-radius:12px;margin:10px 0;padding:12px 16px;cursor:pointer;background:rgba(255,255,255,.04)}
+#qa .qi.sel{border-color:var(--amber)}
+#qa .qq{font-size:22px;font-weight:800}
+#qa .qq i{font-style:normal;color:var(--amber);margin-right:10px}
+#qa .qa{font-size:22px;line-height:1.35;color:#d9f5e4;margin-top:8px;display:none}
+#qa .qi.open .qa{display:block}
+#pres .grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:24px}
+#pres .nt{font-size:30px;line-height:1.4;font-weight:600}
+#pres .nx{background:rgba(255,255,255,.07);border-radius:14px;padding:16px 18px}
+#pres .nx .t{font-size:26px;font-weight:800;margin:4px 0}
+#pres .tm{font-size:64px;font-weight:900;font-variant-numeric:tabular-nums;font-family:var(--serif)}
+#pres .pace{font-size:24px;font-weight:800}
+#pres .pace.ok{color:#5fe3a1}#pres .pace.bad{color:#ff9a8f}
+#pres .fast{font-size:22px;color:var(--amber);font-weight:700;margin-top:12px}
+#pres .bnc{font-family:var(--bn);font-size:24px;color:#ffe29b;margin-top:10px}
+#pres table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+#pres td{padding:3px 6px;border-bottom:1px solid rgba(255,255,255,.1)}
+#pres tr.cur td{background:rgba(255,191,60,.18)}
+#pres .btns button{font:700 18px var(--sans);padding:10px 18px;margin:6px 8px 0 0;border-radius:10px;border:0;background:#2a3568;color:#fff;cursor:pointer}
+.small-note{font-size:14px;color:#9aa6cc;margin-top:12px}
+/* calm mode */
+.calm *,.calm *::before,.calm *::after{animation:none!important}
+.calm .nick span:first-child{opacity:1}
+.calm .draw{transition-duration:.01s}
+.calm [data-s]{transition-duration:.2s!important;transition-delay:0s!important;transform:none!important}
+.calm #mapwrap{transition-duration:.01s}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important}
+  [data-s]{transition-duration:.2s!important;transition-delay:0s!important;transform:none!important}
+  #mapwrap{transition-duration:.01s}
+  .nick span:first-child{opacity:1}
+}
 
-/* slide 1 */
-#s1{display:flex;flex-direction:column;justify-content:center}
-#s1 .orb{position:absolute;right:-140px;top:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#2b4a86,transparent 65%);animation:float 9s ease-in-out infinite}
-#s1 .orb.b{right:auto;left:-200px;top:auto;bottom:-260px;width:560px;height:560px;background:radial-gradient(circle at 60% 40%,rgba(181,64,43,.35),transparent 65%);animation-delay:-4s}
-@keyframes float{50%{transform:translate(-18px,16px)}}
-#s1 h1{position:relative;font-size:64px;line-height:1.08;max-width:900px;margin:18px 0 20px}
-#s1 .sub{position:relative;font-size:26px;color:#c8d1ea;margin-bottom:30px}
-#s1 .rule{height:2px;width:0;background:var(--red);transition:width 1.2s var(--ease) .5s;margin-bottom:22px}
-#s1.active .rule{width:360px}
-#s1 .meta{position:relative;font-size:21px;color:#c8d1ea;line-height:1.7}
-#s1 .meta b{color:#fff}
-/* slide 3 */
-.model.hl{background:var(--navy);color:#fff;transform:none}
-.model.hl h3{color:#e8765f}.model.hl .big{color:#fff}.model.hl p{color:#d6dcef}
-.slide.active .model.hl{animation:pulse 2.4s ease-in-out 1.4s 2}
-@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(181,64,43,.28),0 10px 26px rgba(20,33,61,.15)}}
-/* slide 4 timeline */
-.tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:8px;padding-top:34px}
-.tl::before{content:"";position:absolute;left:0;top:10px;height:3px;width:0;background:var(--red);transition:width 1.6s var(--ease) .4s}
-.slide.active .tl::before{width:100%}
-.tl .yr{font-size:42px;font-weight:800;color:var(--teal);margin-bottom:6px;position:relative}
-.tl .yr::before{content:"";position:absolute;left:0;top:-31px;width:15px;height:15px;border-radius:50%;background:var(--red);border:3px solid var(--cream)}
-.tl .yr.now{color:var(--red)}
-.callout{margin-top:20px}
-/* slide 6 */
-.dates{display:flex;flex-direction:column;gap:0;position:relative;padding-left:26px}
-.dates::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:3px;background:linear-gradient(var(--red),var(--teal));transform:scaleY(0);transform-origin:top;transition:transform 2s var(--ease) .3s}
-.slide.active .dates::before{transform:scaleY(1)}
-.row{position:relative;display:grid;grid-template-columns:185px 1fr;padding:14px 0;font-size:22px}
-.row::before{content:"";position:absolute;left:-26px;top:23px;width:15px;height:15px;border-radius:50%;background:var(--card);border:3px solid var(--red)}
-.row b{color:var(--navy)}
-.row.key b,.row.key span{color:var(--red);font-weight:700}
-.speed{display:flex;flex-direction:column;justify-content:center}
-.speed .kicker{color:#e8765f}
-.speed .num{font-size:68px;font-weight:800;line-height:1.05;margin:8px 0}
-/* slide 7 */
-.bar{height:4px;width:60px;border-radius:2px;margin-bottom:14px}
-.card ul{list-style:none}
-.card li{font-size:23px;line-height:1.4;padding:11px 0 11px 26px;position:relative;color:#2b3350}
-.card li::before{content:"";position:absolute;left:0;top:22px;width:9px;height:9px;border-radius:50%;background:var(--c,var(--red))}
-.swap{display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--mute)}
-/* slide 8 */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:10px 0 36px}
-.stat{border-top:3px solid var(--red);padding-top:16px}
-.stat .n{font-size:64px;font-weight:800;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
-.stat .l{font-size:20px;color:#c8d1ea;margin-top:12px;line-height:1.4}
-.note{background:var(--navy2);border-radius:14px;padding:26px 30px;font-size:24px;line-height:1.5;color:#e2e8fb}
-/* slide 9 */
-.why li{--c:var(--teal)}.limit li{--c:var(--red)}
-.card ul li b{color:var(--navy)}
-/* slide 10 */
-.take{counter-increment:t}
-.take .no{width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
-.q{margin-top:30px;font-size:24px;color:var(--teal);font-weight:600;font-style:italic}
-.srcbox{margin-top:26px;border-top:1px solid rgba(20,33,61,.2);padding-top:14px;font-size:14px;line-height:1.55;color:var(--mute)}
-.srcbox b{letter-spacing:.14em;color:var(--red);font-size:11px}
-/* chrome */
-#bar{position:absolute;left:0;top:0;height:5px;background:var(--red);width:0;transition:width .5s var(--ease);z-index:20}
-#count{position:absolute;right:30px;bottom:22px;font-size:13px;font-weight:600;color:var(--mute);z-index:20;font-variant-numeric:tabular-nums}
-.dark ~ #count,body.isdark #count{color:#8f9bbd}
-#dots{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:7px;z-index:20}
-#dots i{width:7px;height:7px;border-radius:50%;background:rgba(20,33,61,.22);transition:.3s}
-#dots i.on{background:var(--red);transform:scale(1.35)}
-body.isdark #dots i{background:rgba(255,255,255,.28)} body.isdark #dots i.on{background:#e8765f}
-#blank{position:absolute;inset:0;background:#000;z-index:50;display:none}
-#blank.on{display:block}
-#hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;font-size:14px;padding:9px 16px;border-radius:999px;z-index:99;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
-#hint.on{opacity:1}
-#notes{position:fixed;right:14px;bottom:14px;width:min(460px,38vw);max-height:42vh;overflow:auto;background:rgba(10,16,32,.94);color:#e6ebfb;border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.55;z-index:98;display:none}
-#notes.on{display:block}
-#notes b{color:#e8765f;font-size:12px;letter-spacing:.12em;display:block;margin-bottom:6px}
-@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important;transition-delay:0s!important}}
-</style>
-</head>
-<body>
-<div id="viewport">
-<div id="stage">
-<div id="bar"></div>
+h1,h2{text-shadow:0 2px 18px rgba(0,0,0,.65)}
+h2 .zh,h1 .zh{text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.s2cards .big{font-size:36px}.s2cards p{font-size:23px}
+.mrow{padding:8px 16px;margin-bottom:9px}.mrow .n{width:38px;height:38px;font-size:21px}.mrow .t{font-size:24px}.mrow .t small{font-size:18px}.mrow .zhs{font-size:17px}
+.fcast{right:auto;width:600px;bottom:46px;font-size:20px;padding:10px 18px}
+.s3-right{top:146px;width:540px}.s3-right .qcard p{font-size:30px}.s3-right .acard p{font-size:25px}.s3-right .ex p{font-size:19px}
+.s4cards{display:block;height:0}
+.s4cards>*{position:absolute;bottom:0;left:0}
+.s4cards .qcard{width:640px}
+.s4cards .a2{right:0;display:grid;grid-template-columns:.8fr 1.2fr;gap:22px;align-items:center}
+.s4cards .a2 .ex{margin-top:0}
+.s4cards .a2 p{font-size:28px}
+.s7right{width:440px;top:146px}.s7right .qcard p{font-size:26px}.s7right .acard p{font-size:23px}.s7right .acard{padding:12px 18px}.s7right .ex p{font-size:17.5px}.s7right .ex .co{font-size:16px}.s7right .zhs{font-size:18px}.s7right .ex{padding:8px 10px;margin-top:8px}
+.s8bars{height:410px}.bars2{height:220px}
+.chan{top:150px;height:170px}.node{top:8px;height:120px;font-size:26px}.six{top:316px}.six .chip{font-size:22px;padding:6px 16px}
+.s9cards{grid-template-columns:.62fr 1.7fr;bottom:42px;gap:16px}
+.s9cards .acard{display:grid;grid-template-columns:.9fr 1.2fr;gap:16px;align-items:center}
+.s9cards .acard p{font-size:23px}.s9cards .exs .ex{margin-top:6px}.s9cards .exs .ex:first-child{margin-top:0}.s9cards .ex p{font-size:18px}.s9cards .ex .co{font-size:16px}
+.s11band{position:absolute;left:60px;right:60px;bottom:44px;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px;align-items:stretch}
+.s11band .paper{padding:12px 18px}.s11band .paper p{font-size:22px}.s11band .paper .zhs{font-size:17px}
+.s11band .stat{padding:10px 18px}.s11band .stat .big-num{font-size:50px;color:var(--teal)}.s11band .stat p{font-size:18px;font-weight:600;color:#e6ecff;line-height:1.2}
+.s11band .goods{padding:10px 16px}.s11band .goods b{font-size:15px;letter-spacing:.1em;color:var(--teal);display:block;margin-bottom:6px}.s11band .goods .chip{font-size:18px;padding:4px 12px;margin:0 6px 6px 0}
+.s13top{top:124px}.s13top .paper{padding:8px 18px}.s13top .paper p{font-size:22px}.s13top .paper .zhs{font-size:18px;margin-top:2px}.s13top .chip{font-size:20px;padding:3px 12px}
+.tp{top:238px;height:304px}.tp .tagpos{position:absolute;left:50%;top:6px;transform:translateX(-50%)}
+.s14right{width:440px;top:146px}.s14right .qcard p{font-size:26px}.s14right .acard{padding:12px 18px}.s14right .acard p{font-size:22px}.s14right .acard .zhs{font-size:18px}.s14right .ex p{font-size:17.5px}.s14right .ex{padding:8px 10px}.s14right .ex .co{font-size:16px}
+.rv .bigq{font-size:50px;max-width:840px}.rv .rq{top:118px;width:840px}.rv .rans{top:330px}
+.stamp{top:200px;right:64px;width:190px;height:190px}.pp{top:118px;right:60px}
+.srcs{top:168px}
+.s3-left{top:174px}.s3-right{top:170px}.s6svg,.s6def{top:160px}.reasons{top:172px}
+.lens .zhs{margin-top:3px}.legend{margin-top:14px}
+.s13top .chips{gap:5px}.s13top .chip{font-size:18px;padding:2px 10px}.tp .crate{top:92px}
+.slide{isolation:isolate}
+.slide:not(.s-title)::before{content:"";position:absolute;left:0;right:0;top:0;height:196px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(6,10,24,.97) 0,rgba(6,10,24,.9) 58%,rgba(6,10,24,0) 100%)}
+.slide.rv::before{height:230px}
+.legend span{background:rgba(6,10,24,.9);border:1px solid rgba(255,255,255,.18)}
+#pres .nt p{font-size:26px;line-height:1.4;font-weight:600}
+.s7chart{top:160px;height:500px}.s7right{top:162px}.s8bars,.s8right{top:170px}.chan{top:168px}.six{top:334px}.tools{top:172px}.versus{top:366px}.s14chart{top:166px;height:456px}.s14right{top:162px}
+.tp .tot{bottom:0}.tp .tot b{font-size:46px}.tp .crate{top:64px}.tp .belt .line{top:70px}
+/* ---------- print: one slide per page, final state ---------- */
+@page{size:1280px 720px;margin:0}
+@media print{
+  html,body{background:#fff;overflow:visible;height:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #viewport{position:static;display:block}
+  #stage{transform:none!important;width:1280px;height:auto;overflow:visible;background:none;box-shadow:none}
+  #mapwrap,#prog,#seclabel,#cnt,#bn,#badges,#blank,#toast,.ov{display:none!important}
+  .slide{position:relative!important;opacity:1!important;visibility:visible!important;width:1280px;height:720px;page-break-after:always;break-after:page;overflow:hidden;background-color:#0b1226;background-size:100% 100%;background-repeat:no-repeat}
+  .slide:last-of-type{page-break-after:auto;break-after:auto}
+  [data-s]{transition:none!important}
+  [data-s].on{opacity:1!important;transform:none!important}
+  .draw{stroke-dashoffset:0!important;transition:none!important}
+  .bar2 .b,.lad .bar{transform:none!important;transition:none!important}
+  .stamp{opacity:.94!important;animation:none!important;transform:rotate(-14deg)!important}
+  .flowline,.hammer,.crack,.fr,.nick span{animation:none!important}
+  .nick span:first-child{opacity:1!important}
+  .hammer{transform:rotate(24deg)}
+  .crack{stroke-dashoffset:0!important}
+}
 
-<!-- 1 -->
-<section class="slide dark" id="s1" data-dark="1">
-  <div class="orb"></div><div class="orb b"></div>
-  <div data-a="up" style="--d:100" class="kicker">International Investment &amp; MNE Management · Chapter 4 · Question 2</div>
-  <h1 data-a="up" style="--d:250">China’s Foreign Investment Policy and the Tesla Shanghai Gigafactory</h1>
-  <div data-a="up" style="--d:450" class="sub">Analyzing one host-country FDI policy with a real business case</div>
-  <div class="rule"></div>
-  <div data-a="up" style="--d:900" class="meta">Host: China &nbsp;·&nbsp; Home: United States &nbsp;·&nbsp; Firm: Tesla, Inc.<br><b>艾比盖 (MD IRFAN HOSSAIN)</b> &nbsp;·&nbsp; October 22, 2026</div>
+</style></head><body>
+<div id="viewport"><div id="stage">
+<div id="mapwrap"><canvas id="mapbase"></canvas><canvas id="mapgeo"></canvas><canvas id="mapinc"></canvas><canvas id="mapfx"></canvas></div>
+<div id="prog"></div>
+
+<!-- 1 TITLE -->
+<section class="slide s-title" id="s1" data-sec="0" data-time="15" data-steps="0" data-title="One product. Many borders." data-map='{"m":"base","v":[10,18,1,640,350],"d":0.8}'>
+ <div class="wrap">
+  <div class="sec" style="--c:#ffd57a" data-s="0" data-a="left"><i></i>Chapter 11 · Part 2 <span class="zh" style="margin-left:8px;letter-spacing:0">第十一章 · 第二部分</span></div>
+  <h1 data-s="0" style="--d:150">One product.<br>Many borders.</h1>
+  <p class="lead" data-s="0" style="--d:350">Marketing and trade inside<br>multinational corporations</p>
+  <p class="zhline" data-s="0" style="--d:450">一个产品,多个国家 · 跨国公司的营销管理与公司内贸易</p>
+  <div class="byline" data-s="0" style="--d:800"><b>MD IRFAN HOSSAIN</b> · International Investment and Multinational Corporations · Chapter 11 Part 2<br><span class="zh" style="font-size:21px">国际投资与跨国企业管理</span></div>
+ </div>
 </section>
 
-<!-- 2 -->
-<section class="slide" id="s2">
-  <div class="kicker" data-a="left">Overview</div>
-  <h2 data-a="left" style="--d:80">The case at a glance</h2>
-  <div class="grid g4">
-    <div class="card" data-a="up" style="--d:250"><h3>Host country</h3><div class="big">China</div><p>Sets the entry rules: sectors, equity limits and incentives.</p></div>
-    <div class="card" data-a="up" style="--d:400"><h3>Home country</h3><div class="big">United States</div><p>Where Tesla is headquartered and its technology originates.</p></div>
-    <div class="card" data-a="up" style="--d:550"><h3>Firm</h3><div class="big">Tesla, Inc.</div><p>Entered through Tesla Shanghai, a wholly owned subsidiary.</p></div>
-    <div class="card" data-a="up" style="--d:700"><h3>Policy</h3><div class="big">Auto equity cap</div><p>The 50% foreign-ownership limit in car making, lifted from 2018.</p></div>
-  </div>
-  <div class="card navy callout" data-a="zoom" style="--d:1000;margin-top:28px;padding:28px 32px">
-    <h3>Guiding question</h3>
-    <p style="font-size:30px;font-weight:600;color:#fff;line-height:1.35">How did opening the auto equity cap change the way Tesla could enter and operate in China?</p>
-  </div>
-  <div class="src">Framework: Chapter 4, host-country regulation</div>
+<!-- 2 BIG PICTURE -->
+<section class="slide" id="s2" data-sec="0" data-time="30" data-steps="3" data-title="One company, many countries" data-map='{"m":"base","v":[10,22,1,640,300],"d":0.7}'>
+ <div class="sec" style="--c:#ffd57a" data-s="0" data-a="left"><i></i>The big picture</div>
+ <h2 data-s="0" data-a="left" style="--d:100">One company. Many countries.<span class="zh">一家公司,多个国家</span></h2>
+ <div class="s2cards">
+  <div class="paper" style="--c:#ffd57a" data-s="1"><h3>MNC</h3><div class="big">Multinational Corporation</div><p style="font-size:24px;margin-top:6px">One firm that works in many countries.</p><span class="zhs">跨国公司:在多个国家经营的一家企业</span></div>
+  <div class="paper" style="--c:#ffbf3c" data-s="2"><h3>Job 1 · Sell</h3><div class="big">Marketing</div><p>Find buyers. Shape the offer.</p><span class="zhs">营销:找到买家,设计产品</span></div>
+  <div class="paper" style="--c:#22c3b5" data-s="3"><h3>Job 2 · Move</h3><div class="big">Intra-company trade</div><p>Goods move inside the firm.</p><span class="zhs">公司内贸易:货物在公司内部流动</span></div>
+ </div>
 </section>
 
-<!-- 3 -->
-<section class="slide sand" id="s3">
-  <div class="kicker" data-a="left">Host-country regulation</div>
-  <h2 data-a="left" style="--d:80">China’s FDI legal framework</h2>
-  <div class="grid g3">
-    <div class="card" data-a="up" style="--d:250"><h3>Model 1</h3><div class="big">No special FDI law</div><p>General commercial law applies.</p></div>
-    <div class="card" data-a="up" style="--d:400"><h3>Model 2</h3><div class="big">No unified code</div><p>Rules scattered across sector statutes.</p></div>
-    <div class="card model hl" data-a="up" style="--d:550"><h3>Model 3 · China</h3><div class="big">Unified FDI code</div><p>A dedicated Foreign Investment Law.</p></div>
-  </div>
-  <div class="grid g2" style="margin-top:22px">
-    <div class="card" data-a="right" style="--d:850"><h3>Foreign Investment Law</h3><p>Adopted in 2019 and in force since 1 January 2020. It replaced the separate laws on equity joint ventures, cooperative joint ventures and wholly foreign-owned firms.</p></div>
-    <div class="card" data-a="right" style="--d:1050"><h3>Negative list system</h3><p>Sectors off the list get national treatment at entry. Listed sectors carry equity caps or bans, and car making was one until its caps were phased out.</p></div>
-  </div>
-  <div class="src">Sources: Norton Rose Fulbright; China Daily</div>
+<!-- 3 RESEARCH Q1 -->
+<section class="slide" id="s3" data-sec="1" data-time="45" data-steps="3" data-ans="3" data-title="Look before you jump (Q1)" data-map='{"m":"base","v":[100,32,1.7,420,360],"d":0.4}'>
+ <div class="sec" style="--c:#4f8dff" data-s="0" data-a="left"><i></i>② Research</div>
+ <h2 data-s="0" data-a="left" style="--d:100">Look before you jump<span class="zh">先调研,再行动</span></h2>
+ <div class="s3-left">
+  <div class="mrow first" data-s="1" style="--d:0"><span class="start">START HERE</span><span class="n">1</span><div class="t">Desk research<small>Read existing data at home</small><span class="zhs">案头调研:先看现有资料</span></div></div>
+  <div class="mrow" data-s="1" style="--d:250"><span class="n">2</span><div class="t">Analogy analysis<small>Compare similar markets</small><span class="zhs">类比分析:对比相似市场</span></div></div>
+  <div class="mrow" data-s="1" style="--d:500"><span class="n">3</span><div class="t">Personal interviews<small>Talk face to face</small><span class="zhs">个人访谈:面对面交流</span></div></div>
+  <div class="mrow" data-s="1" style="--d:750"><span class="n">4</span><div class="t">Mailed questionnaires<small>Wide reach, no time limit</small><span class="zhs">邮寄问卷:覆盖面广</span></div></div>
+ </div>
+ <div class="s3-right">
+  <div class="qcard" data-s="2" data-a="right"><span class="qn">Q1</span><p>Why do firms do desk research before field research abroad?</p><span class="zhs">为什么在国外实地调研之前先做案头调研?</span></div>
+  <div class="acard" style="margin-top:14px" data-s="3" data-a="right"><h3>ANSWER</h3><p>It is cheap and fast. It shows what we already know. Then field work asks better questions.</p><span class="zhs">成本低、速度快,让实地调研问得更准。</span>
+   <div class="ex"><span class="co">Home Depot</span><p>China, 2006–2012: a "do it yourself" idea met "do it for me" buyers. Last big stores closed.<small>REAL EXAMPLE · REPORTED</small></p></div></div>
+ </div>
+ <div class="fcast glass" data-s="0" style="--d:500"><b>THEN FORECAST</b> exchange rate · economy trend · supply and demand · product life cycle · return on investment<span class="zhs">预测:汇率 · 宏观趋势 · 供求 · 产品生命周期 · 投资回报</span></div>
 </section>
 
-<!-- 4 -->
-<section class="slide" id="s4">
-  <div class="kicker" data-a="left">The policy under analysis</div>
-  <h2 data-a="left" style="--d:80">Lifting the auto equity cap</h2>
-  <div class="tl" style="padding-top:30px">
-    <div class="card" data-a="up" style="--d:500"><div class="yr">1994</div><p>Foreign carmakers capped at a 50% stake in any local venture.</p></div>
-    <div class="card" data-a="up" style="--d:900"><div class="yr now">2018</div><p>On 17 April the state planner announced a staged removal. The cap ended for electric and plug-in hybrid makers.</p></div>
-    <div class="card" data-a="up" style="--d:1300"><div class="yr">2020</div><p>The Chinese-ownership requirement lifted for commercial vehicles.</p></div>
-    <div class="card" data-a="up" style="--d:1700"><div class="yr">2022</div><p>Lifted for passenger cars. The limit of two joint ventures per foreign investor also ended.</p></div>
-  </div>
-  <div class="card navy callout" data-a="zoom" style="--d:2200;padding:26px 32px">
-    <h3>Why it matters</h3>
-    <p style="font-size:28px;font-weight:600;color:#fff;line-height:1.4">Electric vehicles went first, so Tesla could build a wholly owned plant four years before the cap fell for passenger cars.</p>
-  </div>
-  <div class="src">Sources: Reuters via WardsAuto; Norton Rose Fulbright</div>
+<!-- 4 SEGMENTATION Q2 -->
+<section class="slide" id="s4" data-sec="2" data-time="50" data-steps="4" data-ans="4" data-title="Split the world (Q2)" data-map='{"m":"base","v":[10,15,0.92,640,368],"d":0.45}'>
+ <div class="sec" style="--c:#a98bff" data-s="0" data-a="left"><i></i>③ Segmentation</div>
+ <h2 data-s="0" data-a="left" style="--d:100">Split the world<span class="zh">细分市场</span></h2>
+ <div class="reasons" id="reasons">
+  <span class="chip" data-s="0" data-sx="1" style="--d:350" id="r1">Easier to position the product</span>
+  <span class="chip" data-s="0" data-sx="1" style="--d:550">Find gaps rivals miss</span>
+  <span class="chip" data-s="0" data-sx="1" style="--d:750">Focus money and effort</span>
+ </div>
+ <div class="lens" data-s="1" data-a="fade" data-sx="2" id="lensG"><div class="big">Geographic</div><div class="sub">Group by place. Neighbors share needs.</div><span class="zhs">地理细分:按地区分组</span>
+  <div class="legend"><span><i style="background:#4fa3ff"></i>East Asia</span><span><i style="background:#ffc247"></i>Europe</span><span><i style="background:#3ed598"></i>Latin America</span><span><i style="background:#ff6b6b"></i>Middle East</span><span><i style="background:#cdb8ff"></i>N. America</span><span><i style="background:#d97cff"></i>South Asia</span><span><i style="background:#ff9a3d"></i>Africa</span></div></div>
+ <div class="lens" data-s="2" data-a="fade" id="lensE"><div class="big">Economic</div><div class="sub">Group by income level.<span class="tag ill">illustrative</span></div><span class="zhs">经济细分:按收入水平分组</span>
+  <div class="legend"><span><i style="background:#ffd166"></i>High income</span><span><i style="background:#4fb3ff"></i>Middle</span><span><i style="background:#ff6b6b"></i>Low</span></div></div>
+ <div class="s4cards">
+  <div class="qcard" data-s="3" data-sx="4" data-a="left"><span class="qn">Q2</span><p>Geographic or economic: what is the difference?</p><span class="zhs">地理细分与经济细分有何不同?</span></div>
+  <div class="acard a2" data-s="4" data-a="right"><div><h3>ANSWER</h3><p>Geographic = by <b>place</b>.<br>Economic = by <b>income</b>.</p><span class="zhs">地理=按地区;经济=按收入。</span></div>
+   <div class="ex"><span class="co">Transsion</span><p>Shenzhen firm. Leads Africa, about 40–50% of phones. Place: Africa. Income: low-price phones.<small>REAL EXAMPLE · REPORTED (CANALYS, IDC)</small></p></div></div>
+ </div>
 </section>
 
-<!-- 5 -->
-<section class="slide sand" id="s5">
-  <div class="kicker" data-a="left">The case: Tesla Shanghai</div>
-  <h2 data-a="left" style="--d:80;font-size:44px">How the policy toolkit was applied to Tesla</h2>
-  <div class="grid g3" style="gap:18px">
-    <div class="card" data-a="up" style="--d:250"><h3>Sectors &amp; equity</h3><p><b>100% ownership.</b> The cap was waived for EV makers, so Tesla Shanghai is not a joint venture.</p></div>
-    <div class="card" data-a="up" style="--d:420"><h3>Land &amp; resources</h3><p><b>864,885 m² in Lingang for RMB 973 million</b>, under a contract signed 17 October 2018.</p></div>
-    <div class="card" data-a="up" style="--d:590"><h3>Taxes &amp; incentives</h3><p><b>15% income tax</b> reported through 2023 versus the 25% standard, plus a purchase-tax exemption for EV buyers.</p></div>
-    <div class="card" data-a="up" style="--d:760"><h3>Screening &amp; approval</h3><p><b>Still licensed.</b> Vehicle manufacturing needs a ministry licence even after the cap went.</p></div>
-    <div class="card" data-a="up" style="--d:930"><h3>Employment rules</h3><p><b>Local hiring pledge.</b> Reported commitment of one local hire per US$1.8 million of revenue.</p></div>
-    <div class="card" data-a="up" style="--d:1100"><h3>State-bank finance</h3><p><b>Up to RMB 11.25 billion</b> (about US$1.6 billion) from four Chinese banks, December 2019.</p></div>
-  </div>
-  <div class="src">Sources: China Briefing; Gasgoo; Electrek (SEC filing); Bloomberg Tax</div>
+<!-- 5 MARKETING MIX -->
+<section class="slide" id="s5" data-sec="3" data-time="40" data-steps="4" data-opt="1" data-title="The marketing mix: 4 Ps (optional)" data-map='{"m":"base","v":[10,22,1,640,380],"d":0.35}'>
+ <div class="sec" style="--c:#ffbf3c" data-s="0" data-a="left"><i></i>④ Marketing mix</div>
+ <h2 data-s="0" data-a="left" style="--d:100">The marketing mix: 4 Ps<span class="zh">营销组合:4P</span></h2>
+ <div class="fourp">
+  <div class="pcard" style="--c:#e0483a" data-s="1"><div class="band">Product<small>产品</small></div><div class="d">What we sell: goods, brand, features.</div><div class="e"><b>Real example</b>KFC China: congee and egg tarts</div></div>
+  <div class="pcard" style="--c:#2f7de1" data-s="2"><div class="band">Price<small>价格</small></div><div class="d">How much we charge.</div><div class="e"><b>Real example</b>Big Mac: lower in China than in the US</div></div>
+  <div class="pcard" style="--c:#1b9e6f" data-s="3"><div class="band">Place<small>渠道</small></div><div class="d">How goods reach buyers.</div><div class="e"><b>Real example</b>Tmall Global: online door into China</div></div>
+  <div class="pcard" style="--c:#a45be0" data-s="4"><div class="band">Promotion<small>促销</small></div><div class="d">How we tell buyers.</div><div class="e"><b>Real example</b>Share a Coke China: nicknames on bottles</div></div>
+ </div>
 </section>
 
-<!-- 6 -->
-<section class="slide" id="s6">
-  <div class="kicker" data-a="left">The case: Tesla Shanghai</div>
-  <h2 data-a="left" style="--d:80">From agreement to first delivery</h2>
-  <div class="grid" style="grid-template-columns:1.55fr 1fr;gap:36px;align-items:stretch">
-    <div class="dates">
-      <div class="row" data-a="left" style="--d:350"><b>8 May 2018</b><span>Tesla Shanghai Co., Ltd. established</span></div>
-      <div class="row" data-a="left" style="--d:600"><b>10 Jul 2018</b><span>Investment agreement with the Lingang authorities</span></div>
-      <div class="row" data-a="left" style="--d:850"><b>17 Oct 2018</b><span>Land contract signed</span></div>
-      <div class="row key" data-a="left" style="--d:1100"><b>7 Jan 2019</b><span>Groundbreaking</span></div>
-      <div class="row" data-a="left" style="--d:1350"><b>19 Aug 2019</b><span>Acceptance certificate issued</span></div>
-      <div class="row key" data-a="left" style="--d:1600"><b>30 Dec 2019</b><span>First cars delivered, to employees</span></div>
-      <div class="row" data-a="left" style="--d:1850"><b>7 Jan 2020</b><span>First customer deliveries in China</span></div>
-    </div>
-    <div class="card navy speed" data-a="zoom" style="--d:1900;padding:34px">
-      <div class="kicker">Speed</div>
-      <div class="num">About 1 year</div>
-      <p style="font-size:23px">from groundbreaking to the first deliveries</p>
-    </div>
-  </div>
-  <div class="src">Sources: Gasgoo; Wikipedia, Gigafactory Shanghai; Chinese state media</div>
+<!-- 6 PRODUCT MIX -->
+<section class="slide" id="s6" data-sec="3" data-time="25" data-steps="3" data-opt="1" data-title="Product mix (optional)" data-map='{"m":"base","v":[10,22,1,640,380],"d":0.25}'>
+ <div class="sec" style="--c:#ffbf3c" data-s="0" data-a="left"><i></i>④ Marketing mix · Product</div>
+ <h2 data-s="0" data-a="left" style="--d:100">Product mix<span class="zh">产品组合:宽度·深度·关联度</span></h2>
+ <div class="s6svg glass" data-s="0" data-a="fade" style="--d:300">
+  <svg viewBox="0 0 680 480" width="100%" height="100%">
+   <g font-family="Segoe UI,Arial,sans-serif" font-weight="800">
+   <g class="pl" data-s="1" style="--d:0"><text x="90" y="62" fill="#fff" font-size="21" text-anchor="middle">Line A</text></g>
+   <g data-s="1" style="--d:150"><text x="270" y="62" fill="#fff" font-size="21" text-anchor="middle">Line B</text></g>
+   <g data-s="1" style="--d:300"><text x="450" y="62" fill="#fff" font-size="21" text-anchor="middle">Line C</text></g>
+   <g data-s="1" style="--d:0"><rect x="40" y="76" width="100" height="60" rx="8" fill="#ffbf3c"/></g>
+   <g data-s="1" style="--d:150"><rect x="220" y="76" width="100" height="60" rx="8" fill="#ffbf3c"/></g>
+   <g data-s="1" style="--d:300"><rect x="400" y="76" width="100" height="60" rx="8" fill="#ffbf3c"/></g>
+   <g data-s="2" style="--d:0"><rect x="40" y="144" width="100" height="60" rx="8" fill="#e0a21f"/><rect x="40" y="212" width="100" height="60" rx="8" fill="#e0a21f"/><rect x="40" y="280" width="100" height="60" rx="8" fill="#e0a21f"/></g>
+   <g data-s="2" style="--d:200"><rect x="220" y="144" width="100" height="60" rx="8" fill="#e0a21f"/><rect x="220" y="212" width="100" height="60" rx="8" fill="#e0a21f"/></g>
+   <g data-s="2" style="--d:400"><rect x="400" y="144" width="100" height="60" rx="8" fill="#e0a21f"/><rect x="400" y="212" width="100" height="60" rx="8" fill="#e0a21f"/><rect x="400" y="280" width="100" height="60" rx="8" fill="#e0a21f"/><rect x="400" y="348" width="100" height="60" rx="8" fill="#e0a21f"/></g>
+   <g data-s="1" data-a="fade" style="--d:600"><path d="M40 28 H500" stroke="#4fd2a0" stroke-width="4"/><path d="M40 20 V36 M500 20 V36" stroke="#4fd2a0" stroke-width="4"/><text x="520" y="36" fill="#4fd2a0" font-size="22">WIDTH</text></g>
+   <g data-s="2" data-a="fade" style="--d:700"><path d="M560 76 V408" stroke="#ff8a7a" stroke-width="4"/><path d="M552 76 H568 M552 408 H568" stroke="#ff8a7a" stroke-width="4"/><text x="575" y="250" fill="#ff8a7a" font-size="22">DEPTH</text></g>
+   <g data-s="3" data-a="fade"><path d="M140 106 H220 M320 106 H400" stroke="#fff" stroke-width="3" stroke-dasharray="6 6"/><text x="270" y="440" fill="#ffd57a" font-size="20" text-anchor="middle">Consistency: lines linked by use and channels</text></g>
+   </g>
+  </svg>
+ </div>
+ <div class="s6def">
+  <div class="paper" style="--c:#4fd2a0" data-s="1"><h3>Width</h3><p>Number of product lines.</p><span class="zhs">宽度:产品线数量</span></div>
+  <div class="paper" style="--c:#ff8a7a" data-s="2"><h3>Depth</h3><p>Average versions in each line.</p><span class="zhs">深度:每条线的平均规格数</span></div>
+  <div class="paper" style="--c:#ffd57a" data-s="3"><h3>Consistency</h3><p>How close lines are in use and channels.</p><span class="zhs">关联度:使用与渠道的相近程度</span></div>
+  <p data-s="0" style="font-size:16px;color:#c9d4f5;font-weight:600">Sketch only <span class="tag ill">illustrative</span> Real firms such as Haier sell many appliance lines.</p>
+ </div>
 </section>
 
-<!-- 7 -->
-<section class="slide sand" id="s7">
-  <div class="kicker" data-a="left">The case: Tesla Shanghai</div>
-  <h2 data-a="left" style="--d:80">The bargain: what each side gave</h2>
-  <div class="grid" style="grid-template-columns:1fr 1fr;gap:26px">
-    <div class="card" data-a="left" style="--d:300;padding:28px 30px">
-      <div class="bar" style="background:var(--red)"></div><h3 style="font-size:22px;letter-spacing:.02em;text-transform:none;color:var(--red)">China offered</h3>
-      <ul style="--c:var(--red)">
-        <li>A wholly owned plant, the first for a foreign carmaker</li>
-        <li>Land of 864,885 m² for RMB 973 million</li>
-        <li>A 15% income tax rate through 2023</li>
-        <li>Credit of up to RMB 11.25 billion from state banks</li>
-      </ul>
-    </div>
-    <div class="card" data-a="right" style="--d:700;padding:28px 30px">
-      <div class="bar" style="background:var(--teal)"></div><h3 style="font-size:22px;letter-spacing:.02em;text-transform:none;color:var(--teal)">Tesla committed</h3>
-      <ul style="--c:var(--teal)">
-        <li>At least RMB 14 billion (about US$2 billion) of capex by end-2023</li>
-        <li>Local hiring tied to revenue, as reported</li>
-        <li>About US$323 million a year in taxes, as reported</li>
-        <li>Local sourcing: about 30% of Model 3 parts by October 2019</li>
-      </ul>
-    </div>
-  </div>
-  <div class="src">Sources: Wikipedia, Gigafactory Shanghai; China Briefing; Gasgoo; Electrek</div>
+<!-- 7 PLC Q3 -->
+<section class="slide" id="s7" data-sec="3" data-time="50" data-steps="4" data-ans="4" data-title="Product life: time travel (Q3)" data-map='{"m":"base","v":[60,35,1.15,640,380],"d":0.3}'>
+ <div class="sec" style="--c:#ffbf3c" data-s="0" data-a="left"><i></i>④ Marketing mix · Product life cycle</div>
+ <h2 data-s="0" data-a="left" style="--d:100">Product life: time travel<span class="zh">产品生命周期:时间旅行</span></h2>
+ <div class="s7chart glass" data-s="0" data-a="fade" style="--d:300">
+  <svg viewBox="0 0 740 510" width="100%" height="100%" font-family="Segoe UI,Arial,sans-serif" font-weight="800">
+   <path d="M40 440 H710" stroke="#9fb0e6" stroke-width="3"/><path d="M40 440 V40" stroke="#9fb0e6" stroke-width="3"/>
+   <text x="46" y="34" fill="#9fb0e6" font-size="18">SALES 销量</text><text x="705" y="468" fill="#9fb0e6" font-size="18" text-anchor="end">TIME 时间 →</text>
+   <path class="draw" data-s="1" data-len="640" d="M40 440 C120 440 130 110 250 110 S350 440 420 440" stroke="#ff8a7a" stroke-width="7"/>
+   <path class="draw" data-s="2" data-len="640" d="M250 440 C330 440 350 180 460 180 S600 440 690 440" stroke="#4fd2a0" stroke-width="7"/>
+   <g data-s="1" data-a="fade" style="--d:900" font-size="19" fill="#fff">
+    <text x="95" y="385" text-anchor="middle">Introduction</text><text x="140" y="410" text-anchor="middle" fill="#ffd57a" font-size="15" font-family="Microsoft YaHei,PingFang SC,sans-serif">导入期</text>
+    <text x="185" y="240" text-anchor="middle">Growth</text><text x="185" y="262" text-anchor="middle" fill="#ffd57a" font-size="15" font-family="Microsoft YaHei,PingFang SC,sans-serif">成长期</text>
+    <text x="255" y="92" text-anchor="middle">Maturity</text><text x="255" y="72" text-anchor="middle" fill="#ffd57a" font-size="15" font-family="Microsoft YaHei,PingFang SC,sans-serif">成熟期</text>
+    <text x="365" y="330" text-anchor="middle">Decline</text><text x="365" y="352" text-anchor="middle" fill="#ffd57a" font-size="15" font-family="Microsoft YaHei,PingFang SC,sans-serif">衰退期</text>
+   </g>
+   <text data-s="1" data-a="fade" x="160" y="150" fill="#ff8a7a" font-size="22" text-anchor="end" style="--d:300">Home market</text>
+   <text data-s="2" data-a="fade" x="640" y="200" fill="#4fd2a0" font-size="22" text-anchor="middle" style="--d:1200">Abroad:<tspan x="640" dy="26">starts later</tspan></text>
+   <g data-s="3" data-a="fade"><path d="M40 482 H690" stroke="#ffd57a" stroke-width="5"/><path d="M40 474 V490 M690 474 V490" stroke="#ffd57a" stroke-width="5"/><text x="365" y="506" fill="#ffd57a" font-size="20" text-anchor="middle">Global life is longer 全球寿命更长</text></g>
+  </svg>
+  <span class="tag ill" style="position:absolute;right:16px;top:12px">illustrative curves</span>
+ </div>
+ <div class="s7right">
+  <div class="qcard" data-s="3" data-a="right"><span class="qn">Q3</span><p>Why can global operations extend a product's life?</p><span class="zhs">为什么全球经营能延长产品寿命?</span></div>
+  <div class="acard" data-s="4" data-a="right"><h3>ANSWER</h3><p>Each country has its own cycle. Old at home can be new abroad.</p><span class="zhs">每国周期不同:本国衰退,海外仍可增长。</span>
+   <div class="ex"><span class="co">VW Beetle</span><p>Germany stopped 1978. Mexico built it until 2003: <b style="color:#c4271d;font-size:24px"><span data-s="4" data-count="25" data-pre="+" data-suf=" years" data-a="fade">0</span></b> Over 21 million made.<small>REAL EXAMPLE · REPORTED (VOLKSWAGEN)</small></p></div>
+   <div class="ex" style="margin-top:6px"><span class="co">Santana</span><p>Built in Shanghai from 1983. Sold in China until about 2012.<small>REAL EXAMPLE · REPORTED</small></p></div></div>
+ </div>
 </section>
 
-<!-- 8 -->
-<section class="slide dark" id="s8" data-dark="1">
-  <div class="kicker" data-a="left">The case: Tesla Shanghai</div>
-  <h2 data-a="left" style="--d:80">Results of the policy</h2>
-  <div class="stats">
-    <div class="stat" data-a="up" style="--d:250"><div class="n" data-count="947000" data-fmt="comma">0</div><div class="l">vehicles delivered from the Shanghai plant in 2023</div></div>
-    <div class="stat" data-a="up" style="--d:450"><div class="n" data-count="33" data-pre="+" data-suf="%">0</div><div class="l">growth on 2022 deliveries</div></div>
-    <div class="stat" data-a="up" style="--d:650"><div class="n" data-count="20000" data-pre="~" data-fmt="comma">0</div><div class="l">employees at the plant, June 2023</div></div>
-    <div class="stat" data-a="up" style="--d:850"><div class="n" data-count="100" data-suf="%">0</div><div class="l">Tesla-owned, with no Chinese joint-venture partner</div></div>
+<!-- 8 PRICE -->
+<section class="slide" id="s8" data-sec="3" data-time="35" data-steps="3" data-opt="1" data-title="Same product, different price (optional)" data-map='{"m":"base","v":[10,22,1,640,380],"d":0.25}'>
+ <div class="sec" style="--c:#ffbf3c" data-s="0" data-a="left"><i></i>④ Marketing mix · Price</div>
+ <h2 data-s="0" data-a="left" style="--d:100">Same product, different price<span class="zh">同一产品,不同价格</span></h2>
+ <div class="s8bars glass" data-s="1" data-a="fade">
+  <div style="font-size:22px;font-weight:800;line-height:1.2">Price of one Big Mac, Jan 2025 <span class="tag rep">reported</span></div>
+  <div class="bars2">
+   <div class="bar2"><div class="v">US$5.79</div><div class="b" style="height:100%;background:#ffbf3c"></div></div>
+   <div class="bar2"><div class="v">US$3.52</div><div class="b" style="height:60.8%;background:#ff6b6b;transition-delay:.4s"></div></div>
   </div>
-  <div class="note" data-a="up" style="--d:1500">The plant also became Tesla’s main export hub. In 2021 it made about half of China’s 310,000 exported new energy vehicles.</div>
-  <div class="src">Sources: Shanghai Municipal Government; Wikipedia, Gigafactory Shanghai</div>
+  <div class="barlbl"><div>United States</div><div>China <span class="zh">中国</span></div></div>
+  <div style="font-size:16px;color:#c9d4f5;margin-top:8px;font-weight:600">Source: The Economist Big Mac Index. About 40% lower in China.</div>
+ </div>
+ <div class="s8right">
+  <div class="paper" data-s="2" style="--c:#e0483a;--d:0"><h3>Skimming</h3><p>Start high, then lower.</p><span class="zhs">撇脂定价</span><small>iPhone 2007: US$599 → US$399 in 2 months <span class="tag rep">reported</span></small></div>
+  <div class="paper" data-s="2" style="--c:#2f7de1;--d:200"><h3>Penetration</h3><p>Start low to win share fast.</p><span class="zhs">渗透定价</span></div>
+  <div class="paper" data-s="2" style="--c:#1b9e6f;--d:400"><h3>Differential</h3><p>Different prices in different markets.</p><span class="zhs">差别定价</span><small>Big Mac: US vs China</small></div>
+  <div class="paper" data-s="2" style="--c:#a45be0;--d:600"><h3>Discount</h3><p>Cut the price to push sales.</p><span class="zhs">折扣定价</span></div>
+ </div>
+ <div class="s8strip glass" data-s="3"><b>PRICE DEPENDS ON</b> cost · supply and demand · competition · government policy<span class="zhs" style="font-size:19px;flex-basis:100%">成本 · 供求 · 竞争 · 政府政策</span></div>
 </section>
 
-<!-- 9 -->
-<section class="slide" id="s9">
-  <div class="kicker" data-a="left">Analysis</div>
-  <h2 data-a="left" style="--d:80">Policy evaluation</h2>
-  <div class="grid g2" style="gap:26px">
-    <div class="card why" data-a="left" style="--d:300;padding:28px 30px">
-      <div class="bar" style="background:var(--teal)"></div><h3 style="font-size:22px;letter-spacing:.02em;text-transform:none;color:var(--teal)">Why it worked</h3>
-      <ul>
-        <li><b>Predictable.</b> Dated, staged removal of the cap gave investors certainty.</li>
-        <li><b>Packaged.</b> Equity, land, tax and credit arrived together, cutting time to market.</li>
-        <li><b>Mutual.</b> China gained jobs, local suppliers, exports and a strong rival for domestic EV makers.</li>
-      </ul>
-    </div>
-    <div class="card limit" data-a="right" style="--d:700;padding:28px 30px">
-      <div class="bar" style="background:var(--red)"></div><h3 style="font-size:22px;letter-spacing:.02em;text-transform:none;color:var(--red)">Limits and risks</h3>
-      <ul>
-        <li><b>Time-limited perks.</b> The 15% tax rate ran through 2023.</li>
-        <li><b>Leased land.</b> Tesla owns the factory but not the land.</li>
-        <li><b>Dependence.</b> Licences, capex and hiring pledges bind Tesla, and US–China relations can shift the outlook.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="src">Assessment by the presenter, based on the sources listed on the last slide</div>
+<!-- 9 PLACE Q4 -->
+<section class="slide" id="s9" data-sec="3" data-time="40" data-steps="4" data-ans="4" data-title="The road to the buyer (Q4)" data-map='{"m":"base","v":[105,32,1.6,640,420],"d":0.28}'>
+ <div class="sec" style="--c:#ffbf3c" data-s="0" data-a="left"><i></i>④ Marketing mix · Place</div>
+ <h2 data-s="0" data-a="left" style="--d:100">Place: the road to the buyer<span class="zh">渠道:通往买家的路</span></h2>
+ <div class="chan">
+  <svg viewBox="0 0 1180 170" preserveAspectRatio="none"><path class="flowline" data-s="1" data-a="fade" d="M250 70 H445 M735 70 H930"/></svg>
+  <div class="node p" data-s="0" style="--d:300">Producer<small>生产者</small></div>
+  <div class="node m" style="--c:#ffbf3c" data-s="1">Intermediaries<small>中间商</small></div>
+  <div class="node b" data-s="0" style="--d:500">Buyer abroad<small>海外买家</small></div>
+ </div>
+ <div class="six" data-s="2"><span class="chip">Cost</span><span class="chip">Capital</span><span class="chip">Control</span><span class="chip">Coverage</span><span class="chip">Nature</span><span class="chip">Continuity</span><span class="zhs" style="flex-basis:100%;font-size:19px;margin-top:0">选渠道的六个因素:成本 · 资金 · 控制 · 覆盖 · 性质 · 连续性</span></div>
+ <div class="s9cards">
+  <div class="qcard" data-s="3" data-a="left"><span class="qn">Q4</span><p>Why do intermediaries matter so much?</p><span class="zhs">为什么中间商如此重要?</span></div>
+  <div class="acard" data-s="4" data-a="right"><div><h3>ANSWER</h3><p>They know local rules, shops and buyers. They save cost and time.</p><span class="zhs">熟悉当地规则和买家,节省成本与时间。</span></div>
+   <div class="exs"><div class="ex"><span class="co">Coca-Cola</span><p>Bottling partners in China: COFCO and Swire.<small>REAL EXAMPLE · REPORTED</small></p></div>
+   <div class="ex"><span class="co">Tmall Global</span><p>Foreign brands sell to China without a local firm. Since 2014.<small>REAL EXAMPLE · REPORTED (ALIBABA)</small></p></div></div></div>
+ </div>
 </section>
 
-<!-- 10 -->
-<section class="slide sand" id="s10">
-  <div class="kicker" data-a="left">Takeaways</div>
-  <h2 data-a="left" style="--d:80">Conclusion</h2>
-  <div class="grid g3">
-    <div class="card take" data-a="up" style="--d:300"><div class="no">1</div><div class="big" style="font-size:28px">Policy shapes entry mode</div><p>Removing the equity cap let Tesla choose full ownership over a joint venture.</p></div>
-    <div class="card take" data-a="up" style="--d:550"><div class="no">2</div><div class="big" style="font-size:28px">Packages beat single tools</div><p>Equity, land, tax and finance together made the plant fast to build.</p></div>
-    <div class="card take" data-a="up" style="--d:800"><div class="no">3</div><div class="big" style="font-size:28px">FDI policy is a bargain</div><p>The host gains jobs and exports, and the firm gains access, with commitments on both sides.</p></div>
-  </div>
-  <div class="q" data-a="up" style="--d:1200">If the cap had stayed at 50%, would Tesla have built in Shanghai at all?</div>
-  <div class="srcbox" data-a="up" style="--d:1500"><b>SOURCES</b><br>Reuters via WardsAuto (17 Apr 2018) · Norton Rose Fulbright, China FDI Q&amp;A on automotive manufacturing · China Briefing, Tesla Gigafactory Shanghai · Electrek, Tesla financing (26 Dec 2019) · Gasgoo, Tesla land rights · Bloomberg Tax, Tesla tax rate · Shanghai Municipal Government, 5 Jan 2024 · Wikipedia, Gigafactory Shanghai</div>
+<!-- 10 PROMOTION Q5 -->
+<section class="slide" id="s10" data-sec="3" data-time="40" data-steps="3" data-ans="3" data-title="Promotion: tell the buyer (Q5)" data-map='{"m":"base","v":[10,22,1,640,380],"d":0.2}'>
+ <div class="sec" style="--c:#ffbf3c" data-s="0" data-a="left"><i></i>④ Marketing mix · Promotion</div>
+ <h2 data-s="0" data-a="left" style="--d:100">Promotion: tell the buyer<span class="zh">促销:告诉买家</span></h2>
+ <div class="tools" data-s="1" data-a="fade">
+  <div class="tool"><b>Personal selling</b><span>Sales reps meet customers</span><span class="zhs">人员推销</span></div>
+  <div class="tool"><b>Advertising</b><span>Paid media spreads messages</span><span class="zhs">广告</span></div>
+  <div class="tool"><b>Public relations</b><span>Build trust and image</span><span class="zhs">公共关系</span></div>
+  <div class="tool"><b>Sales promotion</b><span>Short-term offers</span><span class="zhs">营业推广</span></div>
+ </div>
+ <div class="s10q" data-s="2" data-sx="3"><div class="qcard"><span class="qn">Q5</span><p>What is the main difference between advertising and public relations?</p><span class="zhs">广告与公共关系的主要区别是什么?</span></div></div>
+ <div class="versus" data-s="3" data-a="fade">
+  <div class="paper" style="--c:#a45be0"><h3>Advertising · 广告</h3><p>We <b>pay</b> for media. We control the message.</p>
+   <div class="nick"><span>Buddy<em>老兄</em></span><span>Stylish Guy<em>型男</em></span><span>Sweetie Pie<em>小清新</em></span></div>
+   <div class="ex"><span class="co">Share a Coke</span><p>China 2013: nicknames replaced the logo on bottles.<small>REAL EXAMPLE · REPORTED</small></p></div></div>
+  <div class="paper" style="--c:#1b9e6f"><h3>Public relations · 公共关系</h3><p style="max-width:70%">We <b>earn</b> trust and a good image.</p>
+   <svg class="fridge" viewBox="0 0 150 150"><g class="fr"><rect x="52" y="36" width="52" height="96" rx="6" fill="#dfe7f5" stroke="#4a587a" stroke-width="4"/><line x1="52" y1="72" x2="104" y2="72" stroke="#4a587a" stroke-width="3"/><path class="crack" d="M78 36 L70 62 L84 84 L72 112 L80 132" fill="none" stroke="#c4271d" stroke-width="4"/></g><g class="hammer"><rect x="8" y="84" width="54" height="8" rx="3" fill="#7a5a2d" transform="rotate(-20 8 88)"/><rect x="48" y="62" width="26" height="22" rx="3" fill="#59627a" transform="rotate(-20 48 70)"/></g></svg>
+   <div class="ex" style="margin-top:46px"><span class="co">Haier</span><p>1985: the boss smashed 76 faulty fridges to show quality.<small>REAL EXAMPLE · REPORTED STORY</small></p></div></div>
+ </div>
 </section>
 
-<div id="dots"></div>
-<div id="count"></div>
+<!-- 11 INTRA-COMPANY TRADE -->
+<section class="slide" id="s11" data-sec="4" data-time="45" data-steps="4" data-title="Trade inside the family" data-map='{"m":"base","v":[20,28,1,640,268],"d":0.6}'>
+ <div class="sec" style="--c:#22c3b5" data-s="0" data-a="left"><i></i>⑤ Intra-company trade</div>
+ <h2 data-s="0" data-a="left" style="--d:100">Trade inside the family<span class="zh">公司内部的家族贸易</span></h2>
+ <div class="s11band">
+  <div class="paper" style="--c:#22c3b5" data-s="1"><h3>Definition</h3><p>Cross-border trade between a parent and its own subsidiaries.</p><span class="zhs">公司内贸易:母公司与其子公司之间的跨境交易</span></div>
+  <div class="glass stat" data-s="3"><div class="big-num" data-count="362000" data-pre="~" data-fmt="comma" data-s="3" data-a="fade">0</div><p>cars exported from Giga Shanghai, Jan–Sep 2026 <span class="tag rep">reported</span></p><p style="font-size:14px;color:#aab5d9;margin-top:3px">CPCA data via Electrek. Simplified: sold via Tesla's own units.</p><span class="zhs" style="font-size:17px">2026年1–9月上海工厂出口量</span></div>
+  <div class="glass goods" data-s="4"><b>WHAT MOVES</b><div><span class="chip">Final goods</span><span class="chip">Technology</span><span class="chip">Equipment</span><span class="chip">Parts</span><span class="chip">Services</span></div><span class="zhs" style="font-size:17px">成品·技术·设备·零部件·服务</span></div>
+ </div>
+</section>
+
+<!-- 12 WHY INSIDE -->
+<section class="slide" id="s12" data-sec="4" data-time="25" data-steps="2" data-opt="1" data-title="Why trade inside the company? (optional)" data-map='{"m":"base","v":[20,22,1,640,350],"d":0.2}'>
+ <div class="sec" style="--c:#22c3b5" data-s="0" data-a="left"><i></i>⑤ Intra-company trade</div>
+ <h2 data-s="0" data-a="left" style="--d:100">Why trade inside the company?<span class="zh">为什么在公司内部交易</span></h2>
+ <div class="s12g" style="top:178px">
+  <div class="paper" data-s="1" style="--c:#22c3b5;--d:0"><h3>Reason 1</h3><p>Build a global market network</p><span class="zhs">建立全球市场网络</span></div>
+  <div class="paper" data-s="1" style="--c:#22c3b5;--d:150"><h3>Reason 2</h3><p>Supply parts the system needs</p><span class="zhs">满足生产体系对中间产品的需求</span></div>
+  <div class="paper" data-s="1" style="--c:#22c3b5;--d:300"><h3>Reason 3</h3><p>Keep technology inside the group</p><span class="zhs">保持技术垄断</span></div>
+  <div class="paper" data-s="1" style="--c:#22c3b5;--d:450"><h3>Reason 4</h3><p>Settle money conflicts between profit centers</p><span class="zhs">协调相对独立的利润中心</span></div>
+ </div>
+ <div class="s12g" style="top:482px;grid-template-columns:repeat(4,1fr);gap:14px">
+  <div class="tool" data-s="2" style="--d:0"><b style="font-size:22px">Ownership stays</b><span style="font-size:18px">in the group</span></div>
+  <div class="tool" data-s="2" style="--d:150"><b style="font-size:22px">Transfer pricing</b><span style="font-size:18px">sets the price</span></div>
+  <div class="tool" data-s="2" style="--d:300"><b style="font-size:22px">Global strategy</b><span style="font-size:18px">plans the trade</span></div>
+  <div class="tool" data-s="2" style="--d:450"><b style="font-size:22px">Technology level</b><span style="font-size:18px">shapes the trade</span></div>
+ </div>
+ <div class="src" style="position:absolute;left:60px;bottom:30px;font-size:17px;color:#cfd8f5" data-s="2" data-a="fade">Four features 四个特点:所有权不完全转移 · 使用转移价格 · 服从全球战略 · 与技术水平相关</div>
+</section>
+
+<!-- 13 TRANSFER PRICE -->
+<section class="slide" id="s13" data-sec="4" data-time="55" data-steps="4" data-title="The internal price tag" data-map='{"m":"base","v":[10,22,1,640,380],"d":0.15}'>
+ <div class="sec" style="--c:#22c3b5" data-s="0" data-a="left"><i></i>⑤ Transfer pricing</div>
+ <h2 data-s="0" data-a="left" style="--d:100;font-size:44px">The internal price tag<span class="zh">转移价格:公司内部的价格</span></h2>
+ <div class="s13top" data-s="1">
+  <div class="paper" style="--c:#22c3b5"><h3>Transfer price</h3><p>The internal price between a parent and its subsidiaries.</p><span class="zhs">转移价格:母子公司之间交易的内部价格</span></div>
+  <div class="chips"><span class="chip">Shift funds 转移资金</span><span class="chip">Avoid taxes 避税</span><span class="chip">Adjust profit 调节利润</span></div>
+ </div>
+ <div class="tp glass" data-s="2" data-a="fade">
+  <div class="co h"><h4>Parent · Country H<small>Tax rate 30% 税率30%</small></h4>
+   <div class="meter"><div class="m"><div class="n" id="hp">20</div><div class="b" id="hpb" style="background:#ffbf3c"></div><div class="t">Profit 利润</div></div><div class="m"><div class="n" id="ht">6</div><div class="b" id="htb" style="background:#ff6b6b"></div><div class="t">Tax 税</div></div></div></div>
+  <div class="belt"><div class="line"></div><div class="price"><small>TRANSFER PRICE</small>US$<span id="tpp">60</span></div><div class="crate" id="crate">📦</div></div>
+  <div class="co l"><h4>Subsidiary · Country L<small>Tax rate 10% 税率10%</small></h4>
+   <div class="meter"><div class="m"><div class="n" id="lp">30</div><div class="b" id="lpb" style="background:#4fd2a0"></div><div class="t">Profit 利润</div></div><div class="m"><div class="n" id="lt">3</div><div class="b" id="ltb" style="background:#ff6b6b"></div><div class="t">Tax 税</div></div></div></div>
+  <div class="tot">GROUP TAX 集团税款<b id="gt">9</b></div>
+  <span class="tag ill tagpos">illustrative numbers · group profit 50</span>
+ </div>
+ <div class="s13gsk" data-s="4"><div class="ex" style="background:rgba(247,240,221,.95);color:var(--ink)"><span class="co">GSK</span><p>Tax offices check internal prices. In 2006 GSK paid about <b>US$3.4 billion</b> (with interest) to the US tax office (IRS) to settle a transfer pricing dispute.<small>REAL EXAMPLE · REPORTED (IRS, GSK)</small></p></div></div>
+</section>
+
+<!-- 14 METHODS Q6 -->
+<section class="slide" id="s14" data-sec="4" data-time="45" data-steps="4" data-ans="4" data-title="Setting the internal price (Q6)" data-map='{"m":"base","v":[10,22,1,640,380],"d":0.15}'>
+ <div class="sec" style="--c:#22c3b5" data-s="0" data-a="left"><i></i>⑤ Transfer pricing methods</div>
+ <h2 data-s="0" data-a="left" style="--d:100">Five ways to set the price<span class="zh">五种定价方法</span></h2>
+ <div class="s14chart glass" data-s="0" data-a="fade" style="--d:250">
+  <div class="grp" style="color:#ffbf3c" data-s="1">COST-BASED 成本导向 · start from our cost</div>
+  <div class="lad" data-s="1" data-a="fade" style="--d:150"><div class="nm">Marginal cost + markup<small>变动成本加成</small></div><div class="tr"><div class="bar" style="--w:55;background:#ffbf3c">33</div></div></div>
+  <div class="lad" data-s="1" data-a="fade" style="--d:350"><div class="nm">Full cost<small>全部成本</small></div><div class="tr"><div class="bar" style="--w:66.7;background:#ffbf3c">40</div></div></div>
+  <div class="lad" data-s="1" data-a="fade" style="--d:550"><div class="nm">Cost plus a margin<small>成本加成</small></div><div class="tr"><div class="bar" style="--w:80;background:#ffbf3c">48</div></div></div>
+  <div class="grp" style="color:#22c3b5" data-s="2">MARKET-BASED 市场导向 · start from outside prices</div>
+  <div class="lad" data-s="2" data-a="fade" style="--d:150"><div class="nm">Negotiated price<small>协商价格</small></div><div class="tr"><div class="bar" style="--w:83.3;background:#22c3b5">50</div></div></div>
+  <div class="lad" data-s="2" data-a="fade" style="--d:350"><div class="nm">Market price<small>市场价格</small></div><div class="tr"><div class="bar" style="--w:91.7;background:#22c3b5">55</div></div></div>
+  <span class="tag ill" style="position:absolute;right:20px;bottom:12px">illustrative: one part, US$</span>
+ </div>
+ <div class="s14right">
+  <div class="qcard" data-s="3" data-a="right"><span class="qn">Q6</span><p>Cost-based or market-based: how do they differ?</p><span class="zhs">成本导向与市场导向转移价格有何不同?</span></div>
+  <div class="acard" data-s="4" data-a="right"><h3>ANSWER</h3><p><b>Cost-based</b> starts from our own cost. <b>Market-based</b> starts from outside prices.</p><span class="zhs">成本导向从自身成本出发;市场导向从外部价格出发。</span>
+   <div class="ex"><span class="co">GSK</span><p>2006: GSK and the US tax office argued about the right internal price.<small>REAL EXAMPLE · REPORTED</small></p></div></div>
+ </div>
+</section>
+
+<!-- REVIEW 1 -->
+<section class="slide rv" id="s15" data-sec="5" data-time="20" data-steps="2" data-ans="1" data-title="Passport check 1: MNC" data-map='{"m":"base","v":[20,38,1.25,640,380],"d":0.4}'>
+ <div class="rtop"><div class="sec" style="--c:#e0483a" data-s="0" data-a="left"><i></i>⑥ Passport control · Review 1 of 5</div></div>
+ <div class="rq"><div class="bigq" data-s="0" data-a="left" style="--d:150">What does MNC stand for?<span class="zh">MNC 是什么的缩写?</span></div></div>
+ <div class="rans" data-s="1" data-a="right"><div class="acard"><h3>ANSWER</h3><p>Multinational Corporation: one firm that does business in many countries.</p><span class="zhs">跨国公司</span></div></div>
+ <div class="rex" style="grid-template-columns:1fr 1fr" data-s="2"><div class="paper" style="--c:#e0483a"><h3>Real example · Haier (China)</h3><p>HQ in Qingdao. Owns GE Appliances in Kentucky, USA. Bought 2016 for US$5.6 billion.</p><small>REPORTED · GE PRESS RELEASE</small></div><div class="paper" style="--c:#e0483a"><h3>Real example · Tesla (USA)</h3><p>Factories in the US, Shanghai (China) and Berlin (Germany).</p><small>REPORTED · COMPANY AND PRESS</small></div></div>
+ <div class="stamp" data-stamp="2"><small>CHECKED</small><em>1</em><b>MNC</b></div><div class="pp" data-k="1"></div>
+</section>
+
+<!-- REVIEW 2 -->
+<section class="slide rv" id="s16" data-sec="5" data-time="20" data-steps="2" data-ans="1" data-title="Passport check 2: marketing mix" data-map='{"m":"base","v":[10,22,1,640,380],"d":0.25}'>
+ <div class="rtop"><div class="sec" style="--c:#e0483a" data-s="0" data-a="left"><i></i>⑥ Passport control · Review 2 of 5</div></div>
+ <div class="rq"><div class="bigq" data-s="0" data-a="left" style="--d:150">What are the four parts of the marketing mix?<span class="zh">营销组合的四个部分是什么?</span></div></div>
+ <div class="rans" data-s="1" data-a="right"><div class="acard"><h3>ANSWER</h3><p>Product · Price · Place · Promotion</p><span class="zhs">产品 · 价格 · 渠道 · 促销</span></div></div>
+ <div class="rex" style="grid-template-columns:repeat(4,1fr)" data-s="2">
+  <div class="paper" style="--c:#e0483a"><h3>Product · KFC China</h3><p>Congee and egg tarts. 10,000+ stores by 2023.</p><small>REPORTED · YUM CHINA</small></div>
+  <div class="paper" style="--c:#2f7de1"><h3>Price · McDonald's</h3><p>Big Mac US$5.79 in the US, US$3.52 in China.</p><small>REPORTED · THE ECONOMIST, JAN 2025</small></div>
+  <div class="paper" style="--c:#1b9e6f"><h3>Place · Tmall Global</h3><p>Online door for foreign brands into China.</p><small>REPORTED · ALIBABA</small></div>
+  <div class="paper" style="--c:#a45be0"><h3>Promotion · Coca-Cola</h3><p>Share a Coke China, 2013: nicknames on bottles.</p><small>REPORTED · CAMPAIGN ASIA</small></div></div>
+ <div class="stamp" data-stamp="2"><small>CHECKED</small><em>2</em><b>4 Ps</b></div><div class="pp" data-k="2"></div>
+</section>
+
+<!-- REVIEW 3 -->
+<section class="slide rv" id="s17" data-sec="5" data-time="20" data-steps="2" data-ans="1" data-title="Passport check 3: product life cycle" data-map='{"m":"base","v":[40,35,1.2,640,380],"d":0.35}'>
+ <div class="rtop"><div class="sec" style="--c:#e0483a" data-s="0" data-a="left"><i></i>⑥ Passport control · Review 3 of 5</div></div>
+ <div class="rq"><div class="bigq" data-s="0" data-a="left" style="--d:150">What are the four stages of the product life cycle?<span class="zh">产品生命周期的四个阶段是什么?</span></div></div>
+ <div class="rans" data-s="1" data-a="right"><div class="acard"><h3>ANSWER</h3><p>Introduction · Growth · Maturity · Decline</p><span class="zhs">导入期 · 成长期 · 成熟期 · 衰退期</span></div></div>
+ <div class="rex" style="grid-template-columns:1fr 1fr" data-s="2">
+  <div class="paper" style="--c:#e0483a"><h3>Real example · VW Beetle</h3><p>Decline at home: Germany stopped 1978. Life extended abroad: Mexico until 2003. Over 21 million built.</p><small>REPORTED · VOLKSWAGEN</small></div>
+  <div class="paper" style="--c:#e0483a"><h3>Real example · VW Santana</h3><p>Built in Shanghai from 1983 and sold in China for almost 30 years.</p><small>REPORTED · VOLKSWAGEN GROUP</small></div></div>
+ <div class="stamp" data-stamp="2"><small>CHECKED</small><em>3</em><b>4 STAGES</b></div><div class="pp" data-k="3"></div>
+</section>
+
+<!-- REVIEW 4 -->
+<section class="slide rv" id="s18" data-sec="5" data-time="20" data-steps="2" data-ans="1" data-title="Passport check 4: intra-company trade" data-map='{"m":"base","v":[20,22,1,640,380],"d":0.3}'>
+ <div class="rtop"><div class="sec" style="--c:#e0483a" data-s="0" data-a="left"><i></i>⑥ Passport control · Review 4 of 5</div></div>
+ <div class="rq"><div class="bigq" data-s="0" data-a="left" style="--d:150">What is intra-company trade?<span class="zh">什么是公司内贸易?</span></div></div>
+ <div class="rans" data-s="1" data-a="right"><div class="acard"><h3>ANSWER</h3><p>Cross-border trade between a parent and its own subsidiaries, or between subsidiaries.</p><span class="zhs">母公司与子公司之间,或子公司之间的跨境交易</span></div></div>
+ <div class="rex" style="grid-template-columns:1fr" data-s="2"><div class="paper" style="--c:#e0483a"><h3>Real example · Tesla Shanghai</h3><p>Ships cars to Tesla's own sales units in Asia-Pacific, Europe and Canada. About 362,000 exported in Jan–Sep 2026 (simplified).</p><small>REPORTED · CPCA DATA VIA ELECTREK; SHANGHAI GOVERNMENT</small></div></div>
+ <div class="stamp" data-stamp="2"><small>CHECKED</small><em>4</em><b>INSIDE</b></div><div class="pp" data-k="4"></div>
+</section>
+
+<!-- REVIEW 5 -->
+<section class="slide rv" id="s19" data-sec="5" data-time="20" data-steps="2" data-ans="1" data-title="Passport check 5: transfer pricing methods" data-map='{"m":"base","v":[10,22,1,640,380],"d":0.2}'>
+ <div class="rtop"><div class="sec" style="--c:#e0483a" data-s="0" data-a="left"><i></i>⑥ Passport control · Review 5 of 5</div></div>
+ <div class="rq"><div class="bigq" data-s="0" data-a="left" style="--d:150">What are the two families of transfer pricing methods?<span class="zh">转移定价方法分为哪两大类?</span></div></div>
+ <div class="rans" data-s="1" data-a="right"><div class="acard"><h3>ANSWER</h3><p><b>Cost-based</b> (full cost, cost plus, marginal cost) and <b>market-based</b> (market price, negotiated price).</p><span class="zhs">成本导向 · 市场导向</span></div></div>
+ <div class="rex" style="grid-template-columns:1fr" data-s="2"><div class="paper" style="--c:#e0483a"><h3>Real example · GlaxoSmithKline (UK) and the US tax office</h3><p>They argued about internal prices for drugs. In 2006 GSK paid about US$3.4 billion, with interest, to settle.</p><small>REPORTED · IRS PRESS RELEASE, 11 SEPT 2006</small></div></div>
+ <div class="stamp" data-stamp="2"><small>CHECKED</small><em>5</em><b>2 FAMILIES</b></div><div class="pp" data-k="5"></div>
+</section>
+
+<!-- 20 SOURCES -->
+<section class="slide" id="s20" data-sec="6" data-time="10" data-steps="0" data-title="Sources" data-map='{"m":"base","v":[10,22,1,640,380],"d":0.12}'>
+ <div class="sec" style="--c:#ffd57a" data-s="0" data-a="left"><i></i>Sources · 资料来源</div>
+ <h2 data-s="0" data-a="left" style="--d:100;font-size:44px">Sources and thanks<span class="zh">资料来源与致谢</span></h2>
+ <div class="srcs" data-s="0" data-a="fade" style="--d:300">
+  <p><b>Course:</b> Chapter 11 Part 2, Production and Trade Management of Multinational Corporations.</p>
+  <p><b>Home Depot China:</b> Atlanta Journal-Constitution and NPR, 14 Sep 2012; SCMP, 2012.</p>
+  <p><b>Transsion:</b> Canalys and IDC Africa reports 2023–24 (via GSMArena, IDC); Rest of World, 2020.</p>
+  <p><b>KFC China:</b> Yum China / KFC press release (10,000th store, Dec 2023); China Daily, 2017.</p>
+  <p><b>Volkswagen:</b> Volkswagen Newsroom, Beetle (last unit 30 Jul 2003); Volkswagen Group chronicle (Santana, Apr 1983).</p>
+  <p><b>Big Mac Index:</b> The Economist (since 1986); Jan 2025 prices as reported by Benzinga/AOL.</p>
+  <p><b>iPhone price:</b> Apple press release, 5 Sep 2007.</p>
+  <p><b>Tmall Global and Coca-Cola bottlers:</b> Alibaba Group, Feb 2024; Coca-Cola Company investor pages; China Daily, 22 Nov 2016.</p>
+  <p><b>Share a Coke China:</b> Leo Burnett via LBB, 2013; Campaign Asia, Jul 2013; Coca-Cola Australia.</p>
+  <p><b>Haier:</b> Wharton Knowledge (Zhang Ruimin, 1985 story); GE press release 6 Jun 2016; Fortune, Jan 2016.</p>
+  <p><b>Tesla Shanghai exports:</b> Electrek (13 Oct 2026, CPCA data); Shanghai Municipal Government, 2025–26.</p>
+  <p><b>GSK transfer pricing:</b> IRS release IR-2006-142 (11 Sep 2006); GSK Form 6-K.</p>
+  <p><b>Map:</b> Natural Earth (public domain). Income groups are simplified.</p>
+ </div>
+ <div class="legendline glass" data-s="0" style="padding:12px 20px;--d:500"><span><span class="tag rep" style="margin:0">reported</span> from a named public source</span><span><span class="tag ill" style="margin:0">illustrative</span> teaching numbers</span><span class="zh" style="margin-left:auto;font-size:30px">谢谢!Thank you.</span></div>
+</section>
+
+<div id="seclabel"></div><div id="cnt"></div><div id="bn"></div>
+<div id="badges"><span id="b-calm">CALM</span><span id="b-short">SHORT</span></div>
 <div id="blank"></div>
-</div>
-</div>
-<div id="hint"></div>
-<div id="notes"></div>
+</div></div>
+<div id="toast"></div>
+<div class="ov" id="help"><div class="in"><h2>Keys · 按键</h2><table>
+<tr><td>→ · Space · PageDown</td><td>Next step or slide (clicker "next")</td></tr>
+<tr><td>← · PageUp · Backspace</td><td>Back one step</td></tr>
+<tr><td>Home · End</td><td>First · last slide</td></tr>
+<tr><td>1 … 9, or 1 4 for 14</td><td>Jump to slide (type two digits fast)</td></tr>
+<tr><td>A</td><td>Reveal the answer on this slide</td></tr>
+<tr><td>F</td><td>Fullscreen</td></tr>
+<tr><td>O</td><td>Overview grid</td></tr>
+<tr><td>P · Shift+P</td><td>Presenter panel · open in a second window</td></tr>
+<tr><td>Q</td><td>Q&amp;A bank (1–9, 0 to open an answer)</td></tr>
+<tr><td>S</td><td>Short mode: skip optional slides</td></tr>
+<tr><td>B</td><td>Bangla memory cue on/off</td></tr>
+<tr><td>C</td><td>Calm mode (less motion)</td></tr>
+<tr><td>. (period)</td><td>Black screen</td></tr>
+<tr><td>?</td><td>This help · Esc closes any panel</td></tr>
+<tr><td>Ctrl+P</td><td>Print or Save as PDF (final state, one slide per page; turn on Background graphics)</td></tr>
+</table><p class="small-note">Click right side = next · click left edge = back · swipe on touch screens.</p></div></div>
+<div class="ov" id="ovw"><div class="in"><h2>Overview · 总览 <span style="font-size:16px;color:#9aa6cc;font-weight:600">click a slide · Esc to close</span></h2><div id="ovgrid"></div></div></div>
+<div class="ov" id="qa"><div class="in"><h2>Q&amp;A bank · 问答 <span style="font-size:16px;color:#9aa6cc;font-weight:600">press 1–9 or 0 to open an answer · ↑↓ move · Esc close</span></h2><div id="qalist"></div></div></div>
+<div class="ov" id="pres"><div class="in" id="presin"></div></div>
 
 <script>
+var WM={"cols":144,"rows":57,"step":2.5,"lat0":83,"lon0":-180,"grid":"....................................................................ADADADADADADADADADADADADADAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAH................................................AB..................................ABAB..............................................................................................................................ADADADADADADADADADADADADADAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAH......................AOAOAOAOAOAOAO....................................................ABABABABAB..........................................................................................................ADADADADADAD....ADADADADADADADADADAD......AHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAH............................AO..................................ABABAB..................ABABABABABABABABABAB..................ABAB..........................................................................ADADADADADADADAD..ADADADADADADADADADAD................AHAHAHAHAHAHAHAHAHAHAHAHAHAHAH..........................................................ABABAB................ABABABABABABABABABABABABABABAB....ABAB........ABABAB............................AB..............ACACAC......................ADADADADADADADAD..ADADADAD..ADADADADADADADAD............AHAHAHAHAHAHAHAHAHAHAHAHAH......................................AOAO..................ABAB........ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB..................AB........ACACACACACACACACACACACADADADADADADADADADADADADADADADADADADADADADADADADADADADADAD..........AHAHAHAHAHAHAHAHAHAHAHAHAH..............................AOAOAOAOA6AOABABABAB............ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB..ACACACACACACACACACACACADADADADADADADADADADADADADADADADADADADADADADAD....ADADADADADAD......AHAHAHAHAHAHAHAHAH......BdBdBdBd......................AOAgAgAgA6A6A6ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB....AB....ACACACACACACACACACACACADADADADADADADADADADADADADADADADADADADADADADADAD..ADADADADAD..........AHAHAHAHAH..............BdBdBd..................AOAOAgAgAgAgA6A6A6ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB..........ACACACACACACACACACACACADADADADADADADADADADADADADADADADADADAD..........ADADADADAD..............AHAHAH......................................AOAOAOAgAg..A6A6A6A6ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB................ACACACACACAC..ACACADACADADADADADADADADADADADADADADADADAD............ADADADADADAD......................................................AOAOAgAgAgAg..CBCBABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB..ABABABAB........................ACACACAC..............ACADADADADADADADADADADADADADADADADADAD........ADADADADADADAD..........................................BEBE........B-B-AgAg..B2B2B2ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB............ABABAB..........................AC........................ADADADADADADADADADADADADADADADADADADADAD..ADADADADADADADADADAD....................................B9BEBEBE....CCBGBGBGBLBLBLB+BOBOBOABABABABABABABABABABABABANANANANABABABABABABABABABABABABABABABABABABABABABABABABABABABAB..........ABABAB......................................................ADADADADADADADADADADADADADADADADADADADADADADADADADADADADADAD....................................B9..BEBEBECNCCBGBGBGBLBLBLBLAuBOAuAuABABABABABABANABABABANANANANANANANANABABABABABABABABABABABABABABABABAFAFAFABABABABABABAB........ABAB..........................................................ADADADADADADADADADADADADADADADADADADADADADADADADADADADADADAD......................................AEAEAEAEAEBGBGB1B1CABLAuAuAuAuAuAuAuABABABANANANANANANANANANANANANANANANANASASASASASASASASASASASAFAFAFAFAFAFABABABABABAB........................................................................ACACACACACACACACACACACACACACACACADADADADADADACADADAD..ADAD........................................AEAEAEAECIAvBrBuBuBRBRBRCEAuAuAuABABABABANANANANANANANANANANANANANANAFAFAFASASASASASASASASASASASAFAFAFAFAFAFAFABAB............................................................................ACACACACACACACACACACACACACACACACACADADADACACACADAD............................................A-A-AEAEAEAEAvAvAvBnCFB5BRBRBR..ABABABABABAB..ANANArArArANANANANANANANAFAFAFAFAFAFASASASASASASASAFAFAFAFAFAFAFAFABAB..AXAX........................................................................ACACACACACACACACACACACACACACACACACACACACACAC................................................B0A-A-A-A-....AEAvAvAvCSCZBvBvAzAzAzAzAzAzB3ABBq..A8A8A8ArArArANBQBQBQBQAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFBZ........AXAX........................................................................ACACACACACACACACACACACACACACACACACACACACAC..................................................B0A-A-A-......Av....Av..BPBPAzAzAzAzAzAzAzAzAVBq..A8A8A8A8A8ArBeBeBeAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAF..AFBZBZ........AX............................................................................ACACACACACACACACACACACACACACACACACACAC....................................................B0A-A-A-AQAQAQBgBgAv....BP....AzAzAzAzBbBbBDAVAVAVAVAVAVA8A8AtAtAtAZAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAF..B7B7....AXAXAX..............................................................................ACACACACACACACACACACACACACACACACAC........................................................AaAaAQAQAQAQBgBg................CsBbBbBDBDAVAVAVAVAVAVAtAtAtAtAZAZAKAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAF......B7AXAXAXAX..................................................................................APAPACACACACACACACACACACACACAC........................................................AaAaAaAQAQAQAQAQAcAcAc..AcAcA2A2A2CQBxATBDBDBDAVAVAVAVAVAtAtAtAZAZAZAKAKAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAF......AX..........................................................................................APAPAPAPAPAPACACACAC....ACAC......................................................AaAaAQAQAQAQAQAQAQAcAcAcAcAcAcA2A2A2A2ATATATATBDCfAVAVAVAVAVAZAZAZAZAKAKAKBcBcAFAFAFAFAFAFAFAFAFAFAFAFAFAFAF..................................................................................................APAPAPAPAPAPAC............AC....................................................AaAaAoAQAQAQAQAQAQAQAcAcAcAcAcAcA2A2A2A2ATATATATATAT..AVAVAVAVAZAZAZAKAKAKAKAKAKBcAKAKAKAlAFAFAFAFAFAFAFAFAF......................................................................................................APAPAPAPAPAP................................................................AaAaAoAoAoAWAQAQAQAQAQAcAcAcAcAcAcA2A2A2A2A2ATATATATATATBzBF........AZAKAKAKAKAKAKAKBiBiAKAlAFAFAFAFAFAFAFAFAFCP........................................................................................................APAPAPAP......AP..BXBXBXBX..............................................AaAoAoAoAoAWAWAQAQAQAfAfAfAkAkAcAcAbAbAbAbAbATATATATATATATBFBF........AKAKAKAKAKAKAKAKBiAlAlAlBKA7A7AFAFAF................................................................................................................APAPAPAPAPAPAP........BXCRCJCJ........................................AoAoAoAoAoAWAWAWAQAfAfAfAfAkAkAkAkAbAbAbAbAb..ATATATATATBFBF............AKAKAKAKAK......AlAlAyBKBKA7AF......................................................................................................................APAPAPAPAPB4Bt......................................................AoAoAoAoAoAWAWAWAWAfAfAfAfAkAkAkAkAbAbAbAbAbBU..BIBIBIBIBF..............AKAKAKAK........AlAlAyAyAyBK..........Ax....................................................................................................................B4BtBtBs....................................................BjBjAWAWAWAWBSAfAfAfAfAfAkAkAkAkAbAbAbAbAbAbAiBUBIBIBI..................AKAKAK..............AyAyBpBpA7........AxAx......................................................................................................................BsBs......AeApAp........................................CUBTBTAWAWBSBSBSA4A4A4A4A4AkAkAkAbAbAbAbAbAiAiAiBo..BoAs..................AKAK..............Al..BpBpA7........AxAx........................................................................................................................CDB8B8AeAeApApApApAp....................................BTCGBTBVBVBhCHA4A4A4A4BBAkAkA3A3A9A9A9A9AiAiAiAiBoAsAs..................AKAKCK............Ay....A7............AxAx............................................................................................................................AeAeAeApApApApBaBy..................................B6B6BVBVBhCHA4A4A4BBBBA3A3A3A3A9A9A9A9AiAiAiAiAiAs........................CK..............A1..........A1....AxAx............................................................................................................................AeAeAeAeApApAGBaByAEAG................................B6BVBV......A4BBBBBBA3A3ARARARARA9A9BCAiAiAsAs......................................ALALA1A1......A1A1A1................................................................................................................................AeAeAeAeAeApAGAGBaAGAGAG..............................................ChBYBJBJARARARARARBfBfBCBCAsAs..........................................ALALA1..ALA1A1AL..ALAL..AL......................................................................................................................BWBWBWAeAeAGAGAGAGAGAGAGAGAGAG..........................................BYBYBYBJARARARARARBfBfBCBCBC..............................................ALAL..ALALALALALAL......ALAL..................................................................................................................BWBWAYAYAYAGAGAGAGAGAGAGAGAGAGAGAGAG......................................BYBJARARARARARARA0A0A0BC................................................ALALAL..ALALALALAL....AL..ALALALAwAw....Aw....................................................................................................AYAYAYAYAGAGAGAGAGAGAGAGAGAGAGAGAGAGAG....................................AjARARARARARARARA0A0A0A0..................................................ALAL........................ALAwAwAwAwAw......................................................................................................AYAYAYAGAGAGAGAGAGAGAGAGAGAGAGAGAGAG......................................AjAjAjAjARARARA0A0A0A0......................................................ALALAL..ALAL............ALAwAwAwAw..........................................................................................................AYAYAYAGAnAGAGAGAGAGAGAGAGAGAGAGAG......................................AjAjAjAjARARA5A5BmA0A0......................................................................................Aw..........................................................................................................AYAYAYAnAnAnAGAGAGAGAGAGAGAGAGAG........................................AjAjAjAjA5A5A5A5BmAhAhAh....A+................................................................AIAIAI..AIAI................................................................................................................AYAYAnAnAnAnAGAGAGAGAGAGAGAGAG......................................AjAjAjAjAjA5A5A5AhAhAhAh....A+A+..........................................................AIAIAIAIAIAI..AIAI..................................................................................................................AYAnAnAnAnAnAGAGAGAGAGAGAGAG......................................AmAmAmAmAjBABNBNBNAhAh....A+A+A+........................................................AIAIAIAIAIAIAIAIAIAIAI..................................................................................................................AUAnAnBHBHAGAGAGAGAGAGAG..........................................AmAmAmBABABABNBNAh......A+A+A+....................................................AIAIAIAIAIAIAIAIAIAIAIAIAIAI............CM................................................................................................AUAUAMAMBHBHBHAGAGAGAGAG............................................AmAmAmBABABAAdAdAh......A+A+....................................................AIAIAIAIAIAIAIAIAIAIAIAIAIAIAIAI............................................................................................................AUAUAMAMAMAMBHAGAGAG..................................................AmAmBAAdAdAdAdAh........A+....................................................AIAIAIAIAIAIAIAIAIAIAIAIAIAIAIAI............................................................................................................AUAMAMAMAMAMAMAGAGAG..................................................AmAmAdAdAdAdAd................................................................AIAIAIAIAIAIAIAIAIAIAIAIAIAIAIAIAI..........................................................................................................AUAMAMAMAMAMBkAGAG......................................................AdAdAdAdAd....................................................................AIAIAIAIAIAIAIAIAIAIAIAIAIAIAIAI..........................................................................................................AUAMAMAMAMAMBkBk........................................................AdAdAdAd......................................................................AIAIAIAI......AIAIAIAIAIAIAIAI............................................................................................................AUAMAMAMAMAMBk..........................................................................................................................................................AIAIAIAIAI..................Aq........................................................................................AUAUAMAMAMAMAM..............................................................................................................................................................AIAIAIAI..................AqAqAq....................................................................................AUAMAMAMAM......................................................................................................................................................................AI....................AqAq......................................................................................AUAMAMAM........................................................................................................................................................................AI................AqAqAq........................................................................................AUAMAMAM..........................................................................................................................................................................................AqAq..........................................................................................AUAMAMAM........................................................................................................................................................................................................................................................................................AUAMAM......CW..................................................................................................................................................................................................................................................................................AUAUAU..............................................................................................................................................................................................................................................................................................AUAM....................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................","c":[["RUS",1,0],["USA",4,0],["CAN",4,0],["FRA",1,0],["CHN",0,1],["BRA",2,1],["GRL",1,0],["AUS",0,0],["FJI",0,1],["IND",5,1],["IDN",0,1],["ARG",2,1],["KAZ",1,1],["NOR",1,0],["MEX",2,1],["DZA",3,1],["COD",6,2],["MNG",0,1],["SAU",3,0],["CHL",2,0],["IRN",3,1],["MLI",6,2],["JPN",0,0],["PER",2,1],["PAK",5,1],["MAR",3,1],["SDN",6,2],["LBY",3,1],["ZAF",6,1],["COL",2,1],["NER",6,2],["SWE",1,0],["MOZ",6,2],["ETH",6,2],["AGO",6,1],["TCD",6,2],["MMR",0,1],["NAM",6,1],["BOL",2,1],["MRT",6,1],["VEN",2,1],["NZL",0,0],["UZB",1,1],["SOM",6,2],["AFG",5,2],["UKR",1,1],["ITA",1,0],["PNG",0,1],["PHL",0,1],["THA",0,1],["TUR",1,1],["TZA",6,1],["MYS",0,1],["EGY",3,1],["CAF",6,2],["NGA",6,1],["ZMB",6,1],["FIN",1,0],["VNM",0,1],["TKM",1,1],["SDS",6,1],["MDG",6,2],["ESP",1,0],["BWA",6,1],["CMR",6,1],["KEN",6,1],["IRQ",3,1],["GBR",1,0],["OMN",3,0],["DEU",1,0],["PRY",2,1],["YEM",3,2],["COG",6,1],["LAO",0,1],["POL",1,0],["SAH",3,1],["ZWE",6,1],["BLR",1,1],["GRC",1,0],["KGZ",1,1],["ROU",1,0],["BFA",6,2],["GIN",6,1],["ERI",6,2],["CIV",6,1],["ECU",2,1],["CUB",2,1],["GAB",6,1],["PRK",0,2],["GUY",2,1],["SYR",3,2],["NPL",5,1],["ISL",1,0],["TJK",1,1],["UGA",6,2],["TUN",3,1],["GHA",6,1],["BGD",5,1],["SEN",6,1],["URY",2,0],["SLB",0,1],["MWI",6,2],["HRV",1,0],["SOL",6,1],["KHM",0,1],["AZE",1,1],["AUT",1,0],["NIC",2,1],["HND",2,1],["HUN",1,0],["BGR",1,0],["BEN",6,1],["JOR",3,1],["SUR",2,1],["ARE",3,0],["PRT",1,0],["CZE",1,0],["LVA",1,1],["GEO",1,1],["GTM",2,1],["SRB",1,1],["LBR",6,2],["KOR",0,0],["PAN",2,0],["IRL",1,0],["LTU",1,1],["DNK",1,0],["SVK",1,0],["EST",1,0],["NLD",1,0],["CRI",2,0],["MDA",1,1],["BIH",1,1],["SLE",6,2],["TGO",6,2],["CHE",1,0],["DOM",2,1],["LKA",5,1],["ARM",1,1],["NCL",0,0],["BEL",1,0],["BHS",2,0],["TWN",0,0],["ISR",3,0],["HTI",2,1],["ALB",1,1],["BTN",5,1],["GNB",6,2],["LSO",6,1],["FLK",2,0],["SVN",1,0],["BDI",6,2],["MKD",1,1],["RWA",6,2],["MNE",1,1],["SLV",2,1],["DJI",3,1],["BLZ",2,1],["KWT",3,0],["TLS",0,1],["GNQ",6,0],["KOS",1,1],["VUT",0,1],["LBN",3,1],["SWZ",6,1],["GMB",6,2],["ATF",6,0],["BRN",0,0],["JAM",2,1],["QAT",3,0],["CYN",1,1],["CYP",1,0],["PRI",2,0],["TTO",2,0],["PSX",3,1],["LUX",1,0]]};
 (function(){
-  var slides=[].slice.call(document.querySelectorAll('.slide'));
-  var N=slides.length, cur=0;
-  var stage=document.getElementById('stage');
-  var dots=document.getElementById('dots');
-  var count=document.getElementById('count');
-  var bar=document.getElementById('bar');
-  var hint=document.getElementById('hint');
-  var notesEl=document.getElementById('notes');
-  var blank=document.getElementById('blank');
-  var NOTES=[
-   "Introduce yourself and the topic: Question 2, one host-country FDI policy with a real business case. Host China, firm Tesla, policy: the auto equity cap.",
-   "Set the scene: host, home, firm, policy. Then read the guiding question.",
-   "Three legislative models from Chapter 4. China is Model 3, a unified code (Foreign Investment Law, in force 1 Jan 2020). The negative list is the key mechanism: car making was on it with an equity cap.",
-   "1994 cap at 50%, forcing JVs. 17 April 2018: staged removal, EVs first. 2020 commercial, 2022 passenger cars. Tesla made EVs, so it got a four-year head start.",
-   "Walk the six cards as Chapter 4 instruments. Stress: it is a bundle, not one lever. Note licence still required, so regulation did not disappear.",
-   "Policy package turns into speed: about one year from groundbreaking (7 Jan 2019) to first deliveries (30 Dec 2019). Compare with JV negotiations that can take years.",
-   "FDI policy is a bargain. Say 'as reported' for the hiring and tax figures: they come from press reports, not contract text.",
-   "947,000 is deliveries from the plant in 2023 (not China-only sales). ~20,000 employees, 100% Tesla-owned, export hub.",
-   "Why it worked: predictable, packaged, mutual. Risks: time-limited tax rate, leased land, dependence. The US–China point is your own judgement.",
-   "Three lessons, then pose the discussion question. Thank the class and invite questions."
-  ];
-  for(var i=0;i<N;i++){dots.appendChild(document.createElement('i'));}
-  var dotEls=[].slice.call(dots.children);
+'use strict';
+var POPUP=/[?&]presenter=1/.test(location.search);
+var SW=1280,SH=720,K=1.8,MAPH=SW*142.5/360,MAPTOP=(SH-MAPH)/2;
+function X(lon){return (lon+180)/360*SW}
+function Y(lat){return MAPTOP+(83-lat)/142.5*MAPH}
+var SECCOL=['#ffd57a','#4f8dff','#a98bff','#ffbf3c','#22c3b5','#e0483a','#ffd57a'];
+var SECNAME=['The big picture','Research','Segmentation','Marketing mix','Intra-company trade','Passport control','Sources'];
+var SANS='"Segoe UI","Helvetica Neue",Arial,"Noto Sans",sans-serif';
+var H={qingdao:[120.4,36.1],louisville:[-85.76,38.25],shanghai:[121.47,31.23],seoul:[126.98,37.57],tokyo:[139.69,35.69],sydney:[151.2,-33.87],singapore:[103.82,1.35],bangkok:[100.5,13.75],rotterdam:[4.48,51.92],toronto:[-79.38,43.65],berlin:[13.4,52.52],austin:[-97.74,30.27],wolfsburg:[10.79,52.42],puebla:[-98.2,19.04],shenzhen:[114.06,22.54],nairobi:[36.82,-1.29],lagos:[3.38,6.52],dhaka:[90.41,23.81]};
+/* ---- map scenes: items appear when step >= item.step ---- */
+function pin(h,label,step,pos,col){return {t:'pin',p:H[h],label:label,step:step,pos:pos||'r',col:col||'#ffd57a'}}
+function arc(a,b,step,col,delay,bow){return {t:'arc',a:H[a],b:H[b],step:step,col:col||'#22c3b5',delay:delay||0,bow:bow==null?0.28:bow}}
+var FX={
+ s1:[arc('qingdao','louisville',0,'#ffbf3c',300),arc('shanghai','rotterdam',0,'#22c3b5',900),arc('wolfsburg','puebla',0,'#ff8a7a',1500),arc('shenzhen','nairobi',0,'#a98bff',2100),arc('shanghai','sydney',0,'#4f8dff',2700),arc('louisville','berlin',0,'#ffd57a',3300),
+     pin('qingdao','',0),pin('louisville','',0),pin('shanghai','',0),pin('rotterdam','',0),pin('puebla','',0),pin('nairobi','',0),pin('sydney','',0)],
+ s2:[pin('qingdao','Haier · Qingdao',1,'l','#ffbf3c'),pin('louisville','GE Appliances · Kentucky, USA',1,'r','#ffbf3c'),arc('qingdao','louisville',1,'#ffbf3c',200,0.34)],
+ s3:[{t:'hl',iso:['CHN'],step:3,col:'#ffbf3c'}],
+ s4:[{t:'hl',reg:6,step:4,col:'#ffffff'},pin('shenzhen','Transsion · Shenzhen',4,'b','#ffffff'),pin('nairobi','Africa',4,'r','#ffffff'),pin('dhaka','Bangladesh',4,'l','#ffffff'),arc('shenzhen','nairobi',4,'#ffffff',200,0.22),arc('shenzhen','lagos',4,'#ffffff',500,0.26),arc('shenzhen','dhaka',4,'#ffffff',800,0.15)],
+ s11:[pin('shanghai','Giga Shanghai',2,'l','#22c3b5'),pin('seoul','South Korea',2,'t','#fff'),pin('tokyo','Japan',2,'r','#fff'),pin('sydney','Australia',2,'l','#fff'),pin('singapore','Singapore',2,'l','#fff'),pin('bangkok','',2),pin('rotterdam','Europe',2,'t','#fff'),pin('toronto','Canada',2,'b','#fff'),
+     arc('shanghai','seoul',2,'#22c3b5',100,0.35),arc('shanghai','tokyo',2,'#22c3b5',250,0.2),arc('shanghai','sydney',2,'#22c3b5',400,0.2),arc('shanghai','singapore',2,'#22c3b5',550,0.12),arc('shanghai','bangkok',2,'#22c3b5',700,0.15),arc('shanghai','rotterdam',2,'#22c3b5',850,0.16),arc('shanghai','toronto',2,'#22c3b5',1000,0.17)],
+ s15:[pin('qingdao','Haier HQ',2,'l','#ffbf3c'),pin('louisville','GE Appliances',2,'r','#ffbf3c'),pin('austin','Tesla HQ',2,'b','#fff'),pin('shanghai','Giga Shanghai',2,'b','#fff'),pin('berlin','Giga Berlin',2,'t','#fff'),arc('qingdao','louisville',2,'#ffbf3c',100,0.3)],
+ s17:[pin('wolfsburg','Germany 1978',2,'l','#ff8a7a'),pin('puebla','Mexico 2003',2,'r','#4fd2a0'),pin('shanghai','Shanghai 1983',2,'b','#4fd2a0'),arc('wolfsburg','puebla',2,'#4fd2a0',100,0.3),arc('wolfsburg','shanghai',2,'#4fd2a0',500,0.22)],
+ s18:[pin('shanghai','Giga Shanghai',2,'b','#22c3b5'),pin('seoul','',2),pin('sydney','',2),pin('rotterdam','Europe',2,'t','#fff'),pin('toronto','Canada',2,'t','#fff'),arc('shanghai','seoul',2,'#22c3b5',100,0.3),arc('shanghai','sydney',2,'#22c3b5',300,0.2),arc('shanghai','rotterdam',2,'#22c3b5',500,0.28),arc('shanghai','toronto',2,'#22c3b5',700,0.3)]
+};
+var VIEW_OVERRIDE={};
+/* ---- speaker content ---- */
+var SCRIPT=[["Good morning, Professor and classmates. My name is Irfan Hossain. Today is Chapter 11, Part 2. We will follow one product as it crosses borders. First we sell it. Then we move it inside the company."], ["Let me start with the big picture. A global company works in many countries.", "MNC means Multinational Corporation. It is one firm that works in many countries. For example, Haier from Qingdao, China owns GE Appliances in Kentucky, USA.", "A global firm has two jobs. Job one is selling. This is marketing: find buyers and shape the offer.", "Job two is moving goods inside its own network. This is intra-company trade. We start with selling."], ["Before we sell abroad, we must research the market. After research, firms also forecast: exchange rate, economy trend, supply and demand, product life cycle, and return on investment.", "There are four main research methods. One, desk research: read existing data at home. Two, analogy analysis: compare similar markets. Three, personal interviews: talk face to face. Four, mailed questionnaires: they reach many markets.", "Question one: why do firms do desk research before field research abroad?", "Because it is cheap and fast. It shows what we already know. Then field work can ask better questions. Home Depot learned this in China. It opened in 2006 with a do-it-yourself idea, but many Chinese buyers wanted do-it-for-me service. It closed its last big stores in 2012. This is a reported case."], ["Next, we split the world into groups. This is market segmentation. It has three benefits: we position the product more easily, we find gaps that rivals miss, and we focus our money and effort.", "First lens: geographic. We group countries by place. Neighbors often share needs and habits.", "Second lens: economic. We group countries by income level: high, middle, and low. These groups are illustrative.", "Question two: what is the difference between geographic and economic segmentation?", "Geographic is by place. Economic is by income. Example: Transsion, a Shenzhen company. Reports from Canalys and IDC say it leads Africa's phone market, with about 40 to 50 percent. It chooses a place, Africa. And it sells low-price phones, so it also uses income."], ["Now the marketing mix. It has four Ps.", "Product: what we sell. KFC China sells local items, like congee and egg tarts.", "Price: how much we charge. A Big Mac costs less in China than in the US.", "Place: how goods reach buyers. Tmall Global is an online door into China.", "Promotion: how we tell buyers. Share a Coke in China put nicknames on bottles."], ["The product mix has three measures.", "Width is the number of product lines.", "Depth is the number of versions in each line.", "Consistency is how close the lines are in use and sales channels. This picture is only a sketch."], ["Now the product life cycle. Every product has four stages: introduction, growth, maturity, and decline.", "This curve is the home market. It rises, reaches maturity, and then falls.", "Now look abroad. The product starts later there. So when it declines at home, it can still grow abroad.", "Question three: why can global operations extend a product's life?", "Because each country has its own cycle. Old at home can be new abroad. Real case: the Volkswagen Beetle. Germany stopped making it in 1978. Mexico made it until 2003. That is 25 more years. Over 21 million were built. Another case: the Santana was built in Shanghai from 1983 and sold in China until about 2012."], ["Price: the same product can have different prices.", "In January 2025, a Big Mac cost about 5.79 dollars in the US and 3.52 dollars in China, says The Economist. That is about 40 percent lower.", "Four strategies. Skimming: start high, then lower. Penetration: start low to win share. Differential: different prices in different markets. Discount: cut the price to push sales. The first iPhone cost 599 dollars in 2007, and two months later 399. That looks like skimming.", "Price depends on cost, supply and demand, competition, and government policy."], ["Place means the distribution channel. It moves goods from the producer to the buyer abroad.", "In the middle are intermediaries. They often play the key role.", "We choose channels by six factors: cost, capital, control, coverage, nature, and continuity.", "Question four: why do intermediaries matter so much?", "They know local rules, shops and buyers. They save cost and time. Coca-Cola uses bottling partners in China, COFCO and Swire. Tmall Global, from Alibaba, lets foreign brands sell to Chinese buyers without a local company. It started in 2014."], ["Promotion is how we tell buyers about the product.", "Four tools. Personal selling: sales people meet customers. Advertising: paid media. Public relations: build trust and image. Sales promotion: short-term offers.", "Question five: what is the main difference between advertising and public relations?", "Advertising is paid. We control the message. Example: Share a Coke in China, 2013. Nicknames replaced the logo on bottles. Public relations earns trust and a good image. Example: Haier in 1985. The story says its boss smashed 76 faulty fridges to show that quality matters."], ["Now we move inside the company. This is intra-company trade.", "Intra-company trade is cross-border trade between a parent and its own subsidiaries.", "Example: Tesla Shanghai ships cars to Tesla's own sales units in Asia-Pacific, Europe, and Canada. This is simplified.", "From January to September 2026, reports say about 362,000 cars were exported. The source is CPCA data via Electrek.", "Goods in this trade can be final goods, technology, equipment, parts, and services."], ["Why do firms trade inside the family?", "Four reasons. Build a global market network. Supply the parts the system needs. Keep technology in the group. Settle money conflicts between profit centers.", "And four features. Ownership stays in the group. Prices use transfer pricing. It follows the global strategy. And it links to the technology level."], ["Inside the group, every transaction needs a price.", "This is the transfer price: the internal price between a parent and its subsidiaries. Firms use it to shift funds, avoid taxes, and adjust profit.", "Here is a teaching example. The numbers are illustrative. The parent is in a high-tax country, 30 percent. The subsidiary is in a low-tax country, 10 percent. At a transfer price of 60, the group pays 9 in tax.", "Now we lower the price to 45. More profit lands in the low-tax country. Group tax falls to 6. Group profit is still 50.", "Tax offices watch this. In 2006, GSK paid about 3.4 billion dollars, with interest, to the US tax office to settle a transfer pricing dispute."], ["How do firms set the internal price? There are two families.", "Cost-based starts from our own cost. Marginal cost plus a markup gives 33. Full cost gives 40. Cost plus a margin gives 48. These numbers are illustrative.", "Market-based starts from outside prices. A negotiated price gives 50. The market price gives 55.", "Question six: how do cost-based and market-based transfer prices differ?", "Cost-based starts from our own cost. Market-based starts from outside prices. GSK and the US tax office argued about the right internal price in 2006."], ["Now the review. Passport control. Question one: what does MNC stand for?", "Multinational Corporation: one firm that does business in many countries.", "Haier, from China, has its headquarters in Qingdao and owns GE Appliances in Kentucky, bought in 2016 for 5.6 billion dollars. Tesla is from the USA and has factories in the US, Shanghai, and Berlin."], ["Question two: what are the four parts of the marketing mix?", "Product, price, place, and promotion.", "KFC China for product. The Big Mac price gap for price. Tmall Global for place. Share a Coke for promotion."], ["Question three: what are the four stages of the product life cycle?", "Introduction, growth, maturity, and decline.", "The Beetle declined at home in Germany in 1978, but lived on in Mexico until 2003. The Santana was built in Shanghai from 1983 and sold in China for almost 30 years."], ["Question four: what is intra-company trade?", "Cross-border trade between a parent and its own subsidiaries, or between subsidiaries.", "Tesla Shanghai ships cars to Tesla's own units abroad. About 362,000 were exported from January to September 2026, as reported."], ["Question five: what are the two families of transfer pricing methods?", "Cost-based and market-based. Cost-based means full cost, cost plus, and marginal cost. Market-based means market price and negotiated price.", "GlaxoSmithKline and the US tax office argued about internal prices for drugs. In 2006 GSK paid about 3.4 billion dollars, with interest, to settle."], ["These are my sources. Reported means the number comes from a named public source. Illustrative means a teaching number. Thank you very much."]];
+var FAST=[
+"Today: how a global firm sells, and how it moves goods inside itself.",
+"An MNC has two jobs: sell, and move goods inside the group.",
+"Desk research first: cheap, fast, and it makes field work smarter. Example: Home Depot in China.",
+"Geographic is by place. Economic is by income. Example: Transsion in Africa.",
+"Four Ps: product, price, place, promotion. Each has a real example.",
+"Product mix: width, depth, consistency.",
+"Old at home can be new abroad. Beetle: Germany 1978, Mexico 2003.",
+"Same product, different price. Four strategies. Big Mac and iPhone.",
+"Intermediaries know the local market and save time. COFCO, Swire, Tmall Global.",
+"Advertising is paid. Public relations earns trust. Share a Coke versus the Haier hammer.",
+"Intra-company trade is trade inside one corporate family. Example: Tesla Shanghai.",
+"Four reasons and four features of trade inside the group.",
+"Internal prices can move profit and tax. Tax offices check. GSK paid about US$3.4 billion.",
+"Cost-based starts from our cost. Market-based starts from outside prices.",
+"MNC: Multinational Corporation. Haier, Tesla.",
+"Product, price, place, promotion. KFC, Big Mac, Tmall Global, Share a Coke.",
+"Introduction, growth, maturity, decline. Beetle.",
+"Trade between a parent and its own subsidiaries. Tesla Shanghai.",
+"Cost-based and market-based. GSK.",
+"Reported = public source. Illustrative = teaching number. Thank you."
+];
+var BN=[
+"একটি পণ্য, অনেক দেশ — বিক্রি আর কোম্পানির ভেতরের বাণিজ্য।",
+"এমএনসি = অনেক দেশে ব্যবসা করা এক কোম্পানি। দুই কাজ: বিক্রি ও ভেতরের বাণিজ্য।",
+"আগে ঘরে বসে ডেটা দেখো, তারপর মাঠে গবেষণা — সস্তা ও দ্রুত।",
+"ভৌগোলিক = জায়গা ধরে; অর্থনৈতিক = আয় ধরে।",
+"চার পি: পণ্য, দাম, স্থান, প্রচার।",
+"প্রস্থ, গভীরতা, সামঞ্জস্য।",
+"নিজের দেশে পতন, বিদেশে বৃদ্ধি — জীবনচক্র লম্বা হয়।",
+"একই পণ্য, ভিন্ন দেশে ভিন্ন দাম। চার কৌশল।",
+"মধ্যস্থতাকারী স্থানীয় বাজার চেনে — সময় ও খরচ বাঁচায়।",
+"বিজ্ঞাপন = টাকা দিয়ে; জনসংযোগ = বিশ্বাস অর্জন।",
+"একই কোম্পানি-পরিবারের ভেতরে সীমান্ত পেরোনো বাণিজ্য।",
+"চার কারণ, চার বৈশিষ্ট্য।",
+"ভেতরের দাম বদলালে মুনাফা ও কর সরে যায় — কর বিভাগ নজর রাখে।",
+"খরচভিত্তিক = নিজের খরচ থেকে; বাজারভিত্তিক = বাইরের দাম থেকে।",
+"রিভিউ ১: এমএনসি = বহুজাতিক কর্পোরেশন।",
+"রিভিউ ২: পণ্য, দাম, স্থান, প্রচার।",
+"রিভিউ ৩: সূচনা, বৃদ্ধি, পরিপক্বতা, পতন।",
+"রিভিউ ৪: মূল কোম্পানি ও তার সাবসিডিয়ারির মধ্যে বাণিজ্য।",
+"রিভিউ ৫: খরচভিত্তিক ও বাজারভিত্তিক।",
+"সূত্র দেখাও, ধন্যবাদ বলো।"
+];
+var QA=[
+["Why did you choose these companies?","I chose firms with public facts that anyone can check. Many are Chinese firms or work in China, so they fit our class."],
+["How is intra-company trade different from normal export?","In normal export, buyer and seller are separate firms. In intra-company trade, one group owns both sides. So the group can plan the trade and set the transfer price."],
+["Is transfer pricing illegal?","No. It is normal. It becomes a problem when internal prices are far from fair levels, to avoid tax. Tax offices check this. GSK paid about US$3.4 billion in 2006."],
+["What is an arm's length price?","It is the price that two unrelated firms would agree on. Tax offices use it as a test for internal prices. Market-based methods are close to it."],
+["Which transfer pricing method is best?","There is no single best. Market price is easier to defend to tax offices. Cost-based is useful when no market price exists. Firms choose by goal and by local rules."],
+["Why can one global price not work?","Costs, demand, competition, and government policy differ by country. The Big Mac shows it: US$5.79 in the US and US$3.52 in China in January 2025."],
+["Why not skip research and just sell?","Mistakes abroad cost a lot. Home Depot opened big stores in China in 2006 and closed the last ones in 2012."],
+["What is the difference between desk and field research?","Desk research uses existing data, at home, and is cheap. Field research collects new data in the target market. It costs more but is more specific."],
+["Can a firm use both geographic and economic segmentation?","Yes. The chapter calls this the combination approach: country potential, competitiveness, and market risk together."],
+["What are the limits of your examples?","Some numbers come from press or analyst reports and may change. Teaching numbers are marked illustrative. Income groups on the map are simplified."]
+];
+if(POPUP){document.documentElement.className+=' popup'}
+/* ================= SLIDE META ================= */
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+var N=slides.length;
+var meta=slides.map(function(el){return {el:el,id:el.id,sec:+el.dataset.sec,time:+el.dataset.time,steps:+el.dataset.steps,opt:!!el.dataset.opt,ans:+(el.dataset.ans||0),title:el.dataset.title,map:JSON.parse(el.dataset.map)}});
+var cur=-1,step=0,short=false,calm=false,showBn=false,t0=0,popupRef=null,openOv=null;
+var html=document.documentElement;
+calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(calm)html.classList.add('calm');
+function $(id){return document.getElementById(id)}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove('on')},2200)}
 
-  function fit(){
-    var s=Math.min(window.innerWidth/1280,window.innerHeight/720);
-    stage.style.transform='scale('+s+')';
-  }
-  window.addEventListener('resize',fit);fit();
-
-  function countUp(slide){
-    [].forEach.call(slide.querySelectorAll('[data-count]'),function(el){
-      var to=+el.dataset.count,pre=el.dataset.pre||'',suf=el.dataset.suf||'',fmt=el.dataset.fmt;
-      var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-      function show(v){el.textContent=pre+(fmt==='comma'?Math.round(v).toLocaleString('en-US'):Math.round(v))+suf;}
-      if(reduce){show(to);return;}
-      var t0=null,dur=1800,delay=400;
-      show(0);
-      function step(ts){
-        if(!t0)t0=ts;
-        var p=Math.min(Math.max((ts-t0-delay)/dur,0),1);
-        var e=1-Math.pow(1-p,3);
-        show(to*e);
-        if(p<1&&slides[cur]===slide)requestAnimationFrame(step);else if(p>=1)show(to);
+/* ================= MAP ================= */
+var BASE='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-';
+var cells=[];
+for(var r=0;r<WM.rows;r++)for(var c=0;c<WM.cols;c++){var k=(r*WM.cols+c)*2,a=WM.grid.charAt(k);if(a==='.')continue;var v=(BASE.indexOf(a)<<6)|BASE.indexOf(WM.grid.charAt(k+1));var ct=WM.c[v-1];
+  cells.push({x:X(WM.lon0+(c+.5)*WM.step),y:Y(WM.lat0-(r+.5)*WM.step),iso:ct[0],reg:ct[1],inc:ct[2]})}
+var REGC=['#4fa3ff','#ffc247','#3ed598','#ff6b6b','#cdb8ff','#d97cff','#ff9a3d','#9aa7c7'];
+var INCC=['#ffd166','#4fb3ff','#ff6b6b'];
+var RAD=3.15;
+var cvBase,cvGeo,cvInc,cvFx,ctxFx,curScale=1,mapMode='base',mapDim=.5,curTx=0,curTy=0;
+function layer(cv,fn){var x=cv.getContext('2d');x.setTransform(K,0,0,K,0,0);x.clearRect(0,0,SW,SH);
+  var groups={};cells.forEach(function(c){var col=fn(c);(groups[col]=groups[col]||[]).push(c)});
+  Object.keys(groups).forEach(function(col){x.fillStyle=col;x.beginPath();groups[col].forEach(function(c){x.moveTo(c.x+RAD,c.y);x.arc(c.x,c.y,RAD,0,6.2832)});x.fill()})}
+var K=1.8;
+function initMap(){
+  cvBase=$('mapbase');cvGeo=$('mapgeo');cvInc=$('mapinc');cvFx=$('mapfx');
+  [cvBase,cvGeo,cvInc,cvFx].forEach(function(cv){cv.width=SW*K;cv.height=SH*K});
+  layer(cvBase,function(){return 'rgb(150,178,240)'});
+  layer(cvGeo,function(c){return REGC[c.reg]});
+  layer(cvInc,function(c){return INCC[c.inc]});
+  ctxFx=cvFx.getContext('2d');
+}
+function applyView(v,instant){
+  var s=v[2],ax=v[3]==null?640:v[3],ay=v[4]==null?360:v[4];
+  curScale=s;curTx=ax-s*X(v[0]);curTy=ay-s*Y(v[1]);
+  var w=$('mapwrap');
+  if(instant){w.style.transition='none'}
+  w.style.transform='translate('+curTx+'px,'+curTy+'px) scale('+s+')';
+  if(instant){void w.offsetWidth;w.style.transition=''}
+}
+function setMode(m,d){
+  mapMode=m;
+  var dim=(d==null?mapDim:d);
+  cvBase.style.opacity=(m==='base')?dim:0.16;
+  cvGeo.style.opacity=(m==='geo')?1:0;
+  cvInc.style.opacity=(m==='inc')?1:0;
+}
+function applyMap(i,instant){
+  var m=meta[i].map,v=VIEW_OVERRIDE[meta[i].id]||m.v;
+  mapDim=m.d;applyView(v,instant);setMode(m.m,m.d);
+}
+/* ---- fx (arcs, pins, pulses) ---- */
+var fxItems=[],fxRun=false,fxStep=0;
+function ease(t){return t<0?0:t>1?1:1-Math.pow(1-t,3)}
+function bez(it,t){var ax=X(it.a[0]),ay=Y(it.a[1]),bx=X(it.b[0]),by=Y(it.b[1]);var mx=(ax+bx)/2,my=(ay+by)/2,d=Math.sqrt((bx-ax)*(bx-ax)+(by-ay)*(by-ay));var cx=mx,cy=my-d*it.bow;
+  var u=1-t;return [u*u*ax+2*u*t*cx+t*t*bx,u*u*ay+2*u*t*cy+t*t*by]}
+function rrect(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function drawFx(x,items,now,final,s,T,noClear){
+  x.setTransform(T[0],0,0,T[3],T[4],T[5]);
+  if(!noClear)x.clearRect(-3000,-3000,9000,9000);
+  items.forEach(function(it){
+    if(it.born===null)return;
+    var al=final?1:ease((now-it.born)/500);if(al<=0)return;
+    x.globalAlpha=al;
+    if(it.t==='hl'){
+      var pulse=final?1:0.75+0.25*Math.sin(now/420);
+      x.fillStyle=it.col;x.globalAlpha=al*pulse*.9;x.beginPath();
+      cells.forEach(function(c){var ok=it.iso?it.iso.indexOf(c.iso)>=0:c.reg===it.reg;if(ok){x.moveTo(c.x+RAD+1.6,c.y);x.arc(c.x,c.y,RAD+1.6,0,6.2832)}});x.fill();
+    }else if(it.t==='arc'){
+      var p=final?1:ease((now-it.born-it.delay)/1500);if(p<=0){x.globalAlpha=1;return}
+      var n=48,i,pt;
+      x.lineCap='round';
+      x.strokeStyle=it.col;x.globalAlpha=al*.28;x.lineWidth=8;x.beginPath();
+      for(i=0;i<=n*p;i++){pt=bez(it,i/n);if(i===0)x.moveTo(pt[0],pt[1]);else x.lineTo(pt[0],pt[1])}x.stroke();
+      x.globalAlpha=al;x.lineWidth=2.6;x.beginPath();
+      for(i=0;i<=n*p;i++){pt=bez(it,i/n);if(i===0)x.moveTo(pt[0],pt[1]);else x.lineTo(pt[0],pt[1])}x.stroke();
+      if(!final&&!calm&&p>=1){for(var q=0;q<3;q++){var tt=((now/2600)+q/3)%1;pt=bez(it,tt);x.fillStyle='#fff';x.globalAlpha=.95;x.beginPath();x.arc(pt[0],pt[1],4.2,0,6.2832);x.fill();x.fillStyle=it.col;x.globalAlpha=.5;x.beginPath();x.arc(pt[0],pt[1],8,0,6.2832);x.fill()}}
+      else if(final){pt=bez(it,1);x.fillStyle='#fff';x.globalAlpha=1;x.beginPath();x.arc(pt[0],pt[1],4,0,6.2832);x.fill()}
+    }else if(it.t==='pin'){
+      var px=X(it.p[0]),py=Y(it.p[1]);
+      if(!final&&!calm){var ph=(now/1100)%1;x.strokeStyle=it.col;x.globalAlpha=al*(1-ph);x.lineWidth=2.4;x.beginPath();x.arc(px,py,6+ph*22,0,6.2832);x.stroke()}
+      x.globalAlpha=al;x.fillStyle=it.col;x.beginPath();x.arc(px,py,6.5,0,6.2832);x.fill();x.strokeStyle='#0b1226';x.lineWidth=2;x.stroke();
+      if(it.label){
+        var fs=21/s;x.font='800 '+fs+'px '+SANS;var w=x.measureText(it.label).width,pad=8/s,h=fs+10/s,off=14/s,lx,ly;
+        if(it.pos==='r'){lx=px+off;ly=py-h/2}else if(it.pos==='l'){lx=px-off-w-2*pad;ly=py-h/2}else if(it.pos==='t'){lx=px-w/2-pad;ly=py-off-h}else{lx=px-w/2-pad;ly=py+off}
+        x.fillStyle='rgba(8,14,32,.88)';rrect(x,lx,ly,w+2*pad,h,7/s);x.fill();x.strokeStyle=it.col;x.lineWidth=1.5/s;x.stroke();
+        x.fillStyle='#fff';x.textBaseline='middle';x.fillText(it.label,lx+pad,ly+h/2+1/s);
       }
-      requestAnimationFrame(step);
-    });
-  }
-
-  function go(n,quiet){
-    n=Math.max(0,Math.min(N-1,n));
-    if(n===cur&&slides[n].classList.contains('active'))return;
-    slides[cur].classList.remove('active');
-    cur=n;
-    // restart animations: force reflow
-    void slides[cur].offsetWidth;
-    slides[cur].classList.add('active');
-    bar.style.width=((cur+1)/N*100)+'%';
-    count.textContent=(cur+1)+' / '+N;
-    dotEls.forEach(function(d,i){d.classList.toggle('on',i===cur);});
-    document.body.classList.toggle('isdark',slides[cur].dataset.dark==='1');
-    notesEl.innerHTML='<b>SPEAKER NOTE · SLIDE '+(cur+1)+'</b>'+NOTES[cur];
-    countUp(slides[cur]);
-    if(history.replaceState)history.replaceState(null,'','#'+(cur+1));
-  }
-  function next(){go(cur+1)}
-  function prev(){go(cur-1)}
-  function flash(msg){hint.textContent=msg;hint.classList.add('on');clearTimeout(flash.t);flash.t=setTimeout(function(){hint.classList.remove('on')},1800);}
-
-  document.addEventListener('keydown',function(e){
-    if(e.ctrlKey||e.metaKey||e.altKey)return;
-    var k=e.key;
-    if(blank.classList.contains('on')&&k!=='b'&&k!=='B'&&k!=='.'){blank.classList.remove('on');}
-    switch(k){
-      case 'ArrowRight':case 'ArrowDown':case 'PageDown':case ' ':case 'Enter':case 'n_':
-        e.preventDefault();next();break;
-      case 'ArrowLeft':case 'ArrowUp':case 'PageUp':case 'Backspace':
-        e.preventDefault();prev();break;
-      case 'Home':e.preventDefault();go(0);break;
-      case 'End':e.preventDefault();go(N-1);break;
-      case 'b':case 'B':case '.':e.preventDefault();blank.classList.toggle('on');break; /* clicker black-screen button */
-      case 'f':case 'F':
-        if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
-        else document.exitFullscreen&&document.exitFullscreen();break;
-      case 'F5':e.preventDefault();
-        if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();break;
-      case 'n':case 'N':notesEl.classList.toggle('on');break;
-      case '?':flash('→ / PageDown next · ← / PageUp back · F fullscreen · B black screen · N notes');break;
     }
+    x.globalAlpha=1;
   });
-  // click: right 2/3 next, left 1/3 back; swipe on touch
-  document.addEventListener('click',function(e){
-    if(e.target.closest('#notes'))return;
-    var x=e.clientX/window.innerWidth;
-    if(x<.3)prev();else next();
+}
+function liveT(){return [K,0,0,K,0,0]}
+function fxLoop(){
+  if(!fxRun)return;
+  drawFx(ctxFx,fxItems,performance.now(),false,curScale,liveT());
+  requestAnimationFrame(fxLoop);
+}
+function fxSetup(id){
+  fxItems=(FX[id]||[]).map(function(it){var o={};for(var k in it)o[k]=it[k];o.born=null;return o});
+  fxStep=0;fxRun=false;
+  if(ctxFx){ctxFx.setTransform(1,0,0,1,0,0);ctxFx.clearRect(0,0,cvFx.width,cvFx.height)}
+}
+function fxStepTo(st,instant){
+  fxStep=st;var now=performance.now(),any=false;
+  fxItems.forEach(function(it){
+    if(it.step<=st){if(it.born===null)it.born=(instant||calm)?-1e9:now;any=true}else it.born=null;
   });
-  var sx=null;
-  document.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
-  document.addEventListener('touchend',function(e){
-    if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;
-    if(Math.abs(dx)>50){e.preventDefault&&0;dx<0?next():prev();}
+  if(!any){fxRun=false;ctxFx.setTransform(1,0,0,1,0,0);ctxFx.clearRect(0,0,cvFx.width,cvFx.height);return}
+  if(calm){fxRun=false;drawFx(ctxFx,fxItems,now,true,curScale,liveT())}
+  else if(!fxRun){fxRun=true;requestAnimationFrame(fxLoop)}
+}
+/* ================= COUNTERS / TWEEN ================= */
+function fmt(v,el){var d=+(el.dataset.dec||0),t=d?v.toFixed(d):String(Math.round(v));if(el.dataset.fmt==='comma')t=Math.round(v).toLocaleString('en-US');return (el.dataset.pre||'')+t+(el.dataset.suf||'')}
+function countUp(el,instant){
+  var to=+el.dataset.count;
+  if(instant||calm){el.textContent=fmt(to,el);return}
+  var t1=null,dur=1800,delay=350;
+  el.textContent=fmt(0,el);
+  function stepf(ts){if(t1===null)t1=ts;var p=Math.min(Math.max((ts-t1-delay)/dur,0),1);el.textContent=fmt(to*(1-Math.pow(1-p,3)),el);if(p<1&&el.classList.contains('on'))requestAnimationFrame(stepf)}
+  requestAnimationFrame(stepf);
+}
+function tween(el,from,to,dur,dec){
+  function show(v){var t=dec?v.toFixed(dec):String(Math.round(v));if(dec&&Math.abs(v-Math.round(v))<0.0001)t=String(Math.round(v));el.textContent=t}
+  if(calm||dur<=0){show(to);return}
+  var t1=null;function f(ts){if(t1===null)t1=ts;var p=Math.min((ts-t1)/dur,1);show(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)
+}
+/* ================= STEPS ================= */
+function applySteps(i,st,instant){
+  var el=meta[i].el;
+  [].forEach.call(el.querySelectorAll('[data-s]'),function(n){
+    var s=+n.dataset.s,sx=n.dataset.sx?+n.dataset.sx:99,on=st>=s&&st<sx,was=n.classList.contains('on');
+    if(on!==was)n.classList.toggle('on',on);
+    if(n.hasAttribute('data-count')){if(on&&!was)countUp(n,instant);else if(!on&&was)n.textContent=fmt(0,n)}
   });
-  window.addEventListener('hashchange',function(){var h=parseInt(location.hash.slice(1),10);if(h)go(h-1)});
-
-  var start=parseInt(location.hash.slice(1),10);
-  go(start>0?start-1:0);
-  flash('Press F for fullscreen · clicker next/back works · N = notes');
+  [].forEach.call(el.querySelectorAll('.stamp[data-stamp]'),function(n){n.classList.toggle('on',st>=+n.dataset.stamp)});
+  [].forEach.call(el.querySelectorAll('.pp'),function(pp){var k=+pp.dataset.k;[].forEach.call(pp.children,function(c,j){var d=j<k-1||(j===k-1&&st>=2);c.classList.toggle('done',d);c.classList.toggle('now',j===k-1)})});
+}
+function resetSteps(i){var el=meta[i].el;if(el.classList.contains('active'))return;[].forEach.call(el.querySelectorAll('[data-s].on,.stamp.on'),function(n){n.classList.remove('on')});[].forEach.call(el.querySelectorAll('[data-count]'),function(n){n.textContent=fmt(0,n)})}
+/* ================= HOOKS ================= */
+var tp={price:60};
+function tpSet(price,instant){
+  var d=price===60?{hp:20,ht:6,lp:30,lt:3,gt:9}:{hp:5,ht:1.5,lp:45,lt:4.5,gt:6};
+  var dur=instant?0:1300;
+  var prev=tp.cur||{hp:20,ht:6,lp:30,lt:3,gt:9};
+  ['hp','ht','lp','lt','gt'].forEach(function(k){var e=$(k);if(!e)return;var dec=(k==='ht'||k==='lt')?1:0;tween(e,prev[k],d[k],dur,dec)});
+  tween($('tpp'),tp.price,price,dur,0);
+  $('hpb').style.setProperty('--v',d.hp/50);$('htb').style.setProperty('--v',d.ht/12);$('lpb').style.setProperty('--v',d.lp/50);$('ltb').style.setProperty('--v',d.lt/12);
+  tp.cur=d;tp.price=price;
+}
+function tpReset(){tp.cur=null;tp.price=60;['hpb','htb','lpb','ltb'].forEach(function(b){$(b).style.setProperty('--v',0)});var s={hp:20,ht:6,lp:30,lt:3,gt:9};for(var k in s)$(k).textContent=s[k];$('tpp').textContent=60;$('crate').classList.remove('go')}
+var HOOKS={
+ s4:function(st){setMode(st>=2?'inc':st>=1?'geo':'base',mapDim)},
+ s13:function(st,instant){
+   if(st<2){tpReset();return}
+   $('crate').classList.add('go');
+   if(st===2)tpSet(60,instant);else tpSet(45,instant);
+ }
+};
+function runHook(i,st,instant){var h=HOOKS[meta[i].id];if(h)h(st,instant)}
+/* ================= NAVIGATION ================= */
+function visible(i){return !(short&&meta[i].opt)}
+function nextIdx(i,d){var j=i+d;while(j>=0&&j<N){if(visible(j))return j;j+=d}return -1}
+function plannedBefore(i){var s=0;for(var j=0;j<i;j++)if(visible(j))s+=meta[j].time;return s}
+function go(i,st,force){
+  i=Math.max(0,Math.min(N-1,i));
+  if(i===cur&&!force){goStep(st);return}
+  var old=cur;
+  if(old>=0&&old!==i){meta[old].el.classList.remove('active');(function(o){setTimeout(function(){resetSteps(o)},700)})(old)}
+  cur=i;step=st;
+  var el=meta[i].el;el.classList.add('active');
+  applyMap(i,old<0||!!force);
+  fxSetup(meta[i].id);
+  applySteps(i,step,false);runHook(i,step,true);fxStepTo(step,false);
+  chrome();sync();
+  if(history.replaceState)try{history.replaceState(null,'','#slide-'+(i+1))}catch(e){}
+}
+function goStep(n){
+  n=Math.max(0,Math.min(meta[cur].steps,n));step=n;
+  applySteps(cur,step,false);runHook(cur,step,false);fxStepTo(step,false);chrome();sync();
+}
+function startTimer(){if(!t0)t0=Date.now()}
+function next(){startTimer();var m=meta[cur];if(step<m.steps)goStep(step+1);else{var j=nextIdx(cur,1);if(j>=0)go(j,0)}}
+function prev(){startTimer();if(step>0)goStep(step-1);else{var j=nextIdx(cur,-1);if(j>=0)go(j,meta[j].steps)}}
+function reveal(){startTimer();var m=meta[cur];if(m.ans&&step<m.ans)goStep(m.ans);else if(step<m.steps)goStep(step+1);else toast('Already revealed')}
+/* ================= CHROME ================= */
+var progEls=[];
+function buildProg(){
+  var p=$('prog');p.innerHTML='';var cnt={};meta.forEach(function(m){cnt[m.sec]=(cnt[m.sec]||0)+1});
+  Object.keys(cnt).forEach(function(s){var i=document.createElement('i');i.style.flex=cnt[s];i.style.setProperty('--c',SECCOL[s]);i.dataset.sec=s;i.innerHTML='<b></b>';p.appendChild(i);progEls.push(i)});
+}
+function chrome(){
+  var m=meta[cur];
+  progEls.forEach(function(i){var s=+i.dataset.sec,tot=0,done=0;meta.forEach(function(q,j){if(q.sec===s){tot++;if(j<cur||(j===cur&&step>=q.steps))done++;else if(j===cur)done+=step/(q.steps+1)}});i.firstChild.style.width=(done/tot*100)+'%'});
+  $('seclabel').textContent=SECNAME[m.sec]+(m.opt?' · optional':'');
+  $('cnt').textContent=(cur+1)+' / '+N+(m.steps?'  ·  step '+step+'/'+m.steps:'');
+  $('bn').textContent=BN[cur];
+  html.classList.toggle('short',short);
+  if(openOv==='pres')renderPres($('presin'));
+}
+/* ================= OVERLAYS ================= */
+function closeOv(){if(openOv){$(openOv).classList.remove('on');openOv=null}}
+function showOv(id){closeOv();openOv=id;$(id).classList.add('on')}
+function toggleOv(id,fn){if(openOv===id){closeOv();return}if(fn)fn();showOv(id)}
+function buildOverview(){
+  var g=$('ovgrid');g.innerHTML='';
+  meta.forEach(function(m,i){var d=document.createElement('div');d.className='ovc'+(i===cur?' cur':'');d.style.setProperty('--c',SECCOL[m.sec]);
+    d.innerHTML='<div class="n">'+(i+1)+' · '+SECNAME[m.sec].toUpperCase()+'</div><div class="t">'+m.title+'</div><div class="m">'+m.time+' s'+(m.steps?' · '+m.steps+' steps':'')+'</div>'+(m.opt?'<span class="sk">OPTIONAL</span>':'');
+    d.onclick=function(){closeOv();go(i,0)};g.appendChild(d)});
+}
+var qaSel=0;
+function buildQA(){
+  var l=$('qalist');l.innerHTML='';
+  QA.forEach(function(q,i){var d=document.createElement('div');d.className='qi'+(i===qaSel?' sel':'');d.innerHTML='<div class="qq"><i>'+((i+1)%10)+'</i>'+q[0]+'</div><div class="qa">'+q[1]+'</div>';d.onclick=function(){qaSel=i;d.classList.toggle('open');qaMark()};l.appendChild(d)});
+}
+function qaMark(){[].forEach.call($('qalist').children,function(d,i){d.classList.toggle('sel',i===qaSel)})}
+function fmtT(s){s=Math.max(0,Math.round(s));var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r}
+function renderPres(host){
+  var m=meta[cur],nj=nextIdx(cur,1),el=elapsed(),planned=plannedBefore(cur),tot=0;meta.forEach(function(q,j){if(visible(j))tot+=q.time});
+  var diff=t0?Math.round(el-planned):0,paceTxt=!t0?'Timer starts on first key':(Math.abs(diff)<8?'On pace':(diff>0?diff+' s behind plan':(-diff)+' s ahead of plan'));
+  var cls=!t0||Math.abs(diff)<8?'ok':(diff>0?'bad':'ok');
+  var rows=meta.map(function(q,j){var c=0;for(var z=0;z<=j;z++)if(visible(z))c+=meta[z].time;return '<tr class="'+(j===cur?'cur':'')+'" style="'+(visible(j)?'':'opacity:.35')+'"><td>'+(j+1)+'</td><td>'+q.title+(q.opt&&q.title.indexOf('optional')<0?' (optional)':'')+'</td><td>'+q.time+'s</td><td>'+fmtT(c)+'</td></tr>'}).join('');
+  host.innerHTML='<h2>Presenter panel · '+(cur+1)+' / '+N+' · step '+step+'/'+m.steps+'</h2><div class="grid2"><div>'
+   +'<div style="font-size:15px;letter-spacing:.14em;font-weight:900;color:'+SECCOL[m.sec]+'">'+SECNAME[m.sec].toUpperCase()+'</div><div style="font-size:34px;font-weight:800;margin:4px 0 12px">'+m.title+'</div>'
+   +'<div class="nt">'+SCRIPT[cur].map(function(t,k){return '<p style="margin:0 0 12px;opacity:'+(k===step?1:(k<step?.38:.62))+';border-left:5px solid '+(k===step?'#ffbf3c':'transparent')+';padding-left:12px"><b style="font-size:13px;letter-spacing:.12em;color:#ffbf3c">'+(k===0?'ARRIVE':'CLICK '+k)+'</b><br>'+t+'</p>'}).join('')+'</div><div class="fast">5-minute line: '+FAST[cur]+'</div><div class="bnc">'+BN[cur]+'</div>'
+   +'<div class="btns"><button data-c="prev">← Back</button><button data-c="next">Next →</button><button data-c="reveal">A  Reveal</button><button data-c="short">S  Short mode: '+(short?'ON':'off')+'</button><button data-c="reset">Reset timer</button></div></div>'
+   +'<div><div class="nx"><div style="font-size:14px;letter-spacing:.14em;font-weight:900;color:#9fb0e6">NEXT SLIDE</div><div class="t">'+(nj>=0?(nj+1)+'. '+meta[nj].title:'End')+'</div><div style="font-size:18px;color:#c9d4f5">'+(nj>=0?FAST[nj]:'')+'</div></div>'
+   +'<div style="margin-top:14px"><div class="tm">'+fmtT(el)+' <span style="font-size:24px;color:#9fb0e6">/ '+fmtT(tot)+'</span></div><div class="pace '+cls+'">'+paceTxt+'</div></div>'
+   +'<table>'+rows+'</table></div></div>';
+  [].forEach.call(host.querySelectorAll('[data-c]'),function(b){b.onclick=function(){cmd(b.dataset.c)}});
+}
+function elapsed(){return t0?(Date.now()-t0)/1000:0}
+setInterval(function(){if(openOv==='pres'||POPUP)renderPres($('presin'))},1000);
+function cmd(c){
+  if(POPUP){if(window.opener)window.opener.postMessage({cmd:c},'*');return}
+  if(c==='next')next();else if(c==='prev')prev();else if(c==='reveal')reveal();else if(c==='short')toggleShort();else if(c==='reset'){t0=Date.now();chrome()}
+}
+function toggleShort(){short=!short;html.classList.toggle('short',short);toast(short?'Short mode ON: optional slides skipped':'Short mode off');if(!visible(cur)){var j=nextIdx(cur,1);if(j<0)j=nextIdx(cur,-1);if(j>=0)go(j,0)}chrome()}
+function sync(){if(popupRef&&!popupRef.closed){popupRef.postMessage({state:{cur:cur,step:step,short:short,t0:t0}},'*')}}
+window.addEventListener('message',function(e){
+  var d=e.data;if(!d)return;
+  if(POPUP&&d.state){cur=d.state.cur;step=d.state.step;short=d.state.short;t0=d.state.t0;renderPres($('presin'));return}
+  if(!POPUP&&d.cmd)cmd(d.cmd);
+});
+function openPopup(){
+  popupRef=window.open(location.href.split('#')[0].split('?')[0]+'?presenter=1','presenter','width=1180,height=780');
+  if(!popupRef){toast('Pop-up blocked. Using the in-page panel.');toggleOv('pres',function(){renderPres($('presin'))});return}
+  setTimeout(sync,800);toast('Presenter window opened');
+}
+/* ================= INPUT ================= */
+var numBuf='',numT=0;
+function jumpNum(){var n=parseInt(numBuf,10);numBuf='';if(n>=1&&n<=N)go(n-1,0)}
+document.addEventListener('keydown',function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  var k=e.key;
+  if(POPUP){if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();cmd('next')}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();cmd('prev')}else if(k==='a'||k==='A')cmd('reveal');return}
+  if($('blank').classList.contains('on')&&k!=='.'){$('blank').classList.remove('on')}
+  if(openOv==='qa'){
+    if(k==='Escape'||k==='q'||k==='Q'){closeOv();return}
+    if(/^[0-9]$/.test(k)){qaSel=(k==='0'?9:+k-1);var d=$('qalist').children[qaSel];if(d)d.classList.toggle('open');qaMark();return}
+    if(k==='ArrowDown'){qaSel=Math.min(QA.length-1,qaSel+1);qaMark();e.preventDefault();return}
+    if(k==='ArrowUp'){qaSel=Math.max(0,qaSel-1);qaMark();e.preventDefault();return}
+    if(k==='Enter'||k===' '||k==='a'||k==='A'){var d2=$('qalist').children[qaSel];if(d2)d2.classList.toggle('open');e.preventDefault()}
+    return;
+  }
+  if(k==='Escape'){closeOv();return}
+  if(openOv&&openOv!=='pres'&&k!=='?'){ if(k==='o'||k==='O'){closeOv()} return }
+  switch(k){
+    case 'ArrowRight':case 'PageDown':case ' ':case 'Enter':case 'ArrowDown':e.preventDefault();next();break;
+    case 'ArrowLeft':case 'PageUp':case 'Backspace':case 'ArrowUp':e.preventDefault();prev();break;
+    case 'Home':e.preventDefault();go(0,0);break;
+    case 'End':e.preventDefault();go(N-1,0);break;
+    case 'a':case 'A':reveal();break;
+    case 'f':case 'F':case 'F5':e.preventDefault();if(!document.fullscreenElement)html.requestFullscreen&&html.requestFullscreen();else document.exitFullscreen&&document.exitFullscreen();break;
+    case 'o':case 'O':toggleOv('ovw',buildOverview);break;
+    case 'p':case 'P':if(e.shiftKey)openPopup();else toggleOv('pres',function(){renderPres($('presin'))});break;
+    case 'q':case 'Q':toggleOv('qa',buildQA);break;
+    case 's':case 'S':toggleShort();break;
+    case 'b':case 'B':showBn=!showBn;$('bn').classList.toggle('on',showBn);break;
+    case 'c':case 'C':calm=!calm;html.classList.toggle('calm',calm);toast(calm?'Calm mode ON':'Calm mode off');fxStepTo(step,true);break;
+    case '.':$('blank').classList.toggle('on');break;
+    case '?':case '/':toggleOv('help');break;
+    default:
+      if(/^[0-9]$/.test(k)){numBuf+=k;clearTimeout(numT);if(numBuf.length>=2||+numBuf>2)jumpNum();else numT=setTimeout(jumpNum,750)}
+  }
+});
+document.addEventListener('click',function(e){
+  if(POPUP||openOv||e.target.closest('.ov'))return;
+  var x=e.clientX/window.innerWidth;if(x<.2)prev();else next();
+});
+var sx0=null;
+document.addEventListener('touchstart',function(e){sx0=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){if(sx0===null||POPUP||openOv)return;var dx=e.changedTouches[0].clientX-sx0;sx0=null;if(Math.abs(dx)>60){dx<0?next():prev()}});
+window.addEventListener('hashchange',function(){var m=/slide-(\d+)/.exec(location.hash);if(m){var n=+m[1]-1;if(n!==cur)go(n,0)}});
+function fit(){var s=Math.min(window.innerWidth/SW,window.innerHeight/SH);$('stage').style.transform='scale('+s+')'}
+window.addEventListener('resize',fit);
+/* ================= PRINT ================= */
+function snap(i){
+  var m=meta[i],Kp=1.5,cv=document.createElement('canvas');cv.width=SW*Kp;cv.height=SH*Kp;var x=cv.getContext('2d');
+  var g=x.createRadialGradient(SW*Kp*.28,SH*Kp*.22,0,SW*Kp*.28,SH*Kp*.22,SW*Kp*.9);g.addColorStop(0,'#16245a');g.addColorStop(.58,'#0b1226');g.addColorStop(1,'#060a18');x.fillStyle=g;x.fillRect(0,0,cv.width,cv.height);
+  var v=VIEW_OVERRIDE[m.id]||m.map.v,s=v[2],ax=v[3]==null?640:v[3],ay=v[4]==null?360:v[4],tx=ax-s*X(v[0]),ty=ay-s*Y(v[1]);
+  var mode=m.id==='s4'?'inc':m.map.m,dim=m.map.d;
+  x.setTransform(Kp*s,0,0,Kp*s,Kp*tx,Kp*ty);
+  var groups={};cells.forEach(function(c){var col=mode==='geo'?REGC[c.reg]:mode==='inc'?INCC[c.inc]:'rgb(150,178,240)';(groups[col]=groups[col]||[]).push(c)});
+  x.globalAlpha=mode==='base'?dim:1;
+  Object.keys(groups).forEach(function(col){x.fillStyle=col;x.beginPath();groups[col].forEach(function(c){x.moveTo(c.x+RAD,c.y);x.arc(c.x,c.y,RAD,0,6.2832)});x.fill()});
+  x.globalAlpha=1;
+  var items=(FX[m.id]||[]).map(function(it){var o={};for(var k in it)o[k]=it[k];o.born=0;return o});
+  drawFx(x,items,0,true,s,[Kp*s,0,0,Kp*s,Kp*tx,Kp*ty],true);
+  return cv.toDataURL('image/jpeg',.8);
+}
+var printed=false;
+function preparePrint(){
+  printed=true;fxRun=false;
+  meta.forEach(function(m,i){
+    applySteps(i,m.steps,true);
+    if(m.id==='s13'){$('crate').classList.add('go');tp.cur=null;tpSet(45,true)}
+    m.el.style.backgroundImage='url('+snap(i)+')';
+  });
+}
+function afterPrint(){
+  if(!printed)return;printed=false;
+  meta.forEach(function(m,i){m.el.style.backgroundImage='';if(i!==cur)resetSteps(i)});
+  go(cur,step,true);
+}
+window.preparePrint=preparePrint;
+window.addEventListener('beforeprint',preparePrint);window.addEventListener('afterprint',afterPrint);
+/* ================= INIT ================= */
+function init(){
+  fit();
+  if(POPUP){
+    document.title='Presenter · Chapter 11 Part 2';
+    $('viewport').style.display='none';$('presin').parentNode.classList.add('on');cur=0;step=0;renderPres($('presin'));
+    if(window.opener)window.opener.postMessage({cmd:'sync'},'*');
+    return;
+  }
+  [].forEach.call(document.querySelectorAll('.draw'),function(p){try{p.style.setProperty('--len',Math.ceil(p.getTotalLength()))}catch(e){}});
+  [].forEach.call(document.querySelectorAll('.pp'),function(pp){var k=+pp.dataset.k;pp.innerHTML='';for(var j=1;j<=5;j++){var i=document.createElement('i');i.textContent=j;pp.appendChild(i)}});
+  initMap();buildProg();
+  var m=/slide-(\d+)/.exec(location.hash),n=m?Math.max(0,Math.min(N-1,+m[1]-1)):0;
+  go(n,0,true);
+  setTimeout(function(){toast('Press ? for keys · F fullscreen · P presenter · Q Q&A')},900);
+}
+window.addEventListener('message',function(e){if(!POPUP&&e.data&&e.data.cmd==='sync')sync()});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
-</script>
-</body>
-</html>
+
+</script></body></html>
